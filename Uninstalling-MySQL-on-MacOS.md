@@ -7,23 +7,17 @@ To reinstall MySQL, please see [Installing MySQL using Homebrew](https://bitbuck
 Find the process using MySQL
 
 ```
-#!bash
-
     $ ps -ax | grep mysql
 ```
 
 Stop / Kill them 
 ```
-#!bash
-
     $ kill <process id>
 ```
 
 Since brew was used to install the previous installation, use the brew to remove it.
 
 ```
-#!bash
-
     $ brew remove mysql
     $ brew doctor
 ```
@@ -31,8 +25,6 @@ Since brew was used to install the previous installation, use the brew to remove
 Check following directories and remove MySQL remnants 
 
 ```
-#!bash
-
     /usr/local/
     /usr/local/var/
     ~/Library/LaunchAgents
@@ -46,8 +38,6 @@ Check following directories and remove MySQL remnants
 Try following commands to remove MySQL specific items
 
 ```
-#!bash
-
     $ sudo rm /usr/local/mysql
     $ sudo rm -rf /usr/local/var/mysql
     $ sudo rm -rf /usr/local/mysql*
@@ -64,8 +54,6 @@ Try following commands to remove MySQL specific items
 Remove any MySQL specific items from hosts file
 
 ```
-#!bash
-
     $ open -e /etc/hosts
 ```
 
