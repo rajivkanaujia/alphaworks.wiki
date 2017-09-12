@@ -1,4 +1,4 @@
-#Background#
+# Background
 
 There are few good ways to remove Docker from MacOs. Some of them are
 
@@ -8,12 +8,10 @@ There are few good ways to remove Docker from MacOs. Some of them are
 
 I ran into issues and had to customize mine. 
 
-#Script for removing Docker from Mac#
+# Script for removing Docker from Mac
 
 
 ```
-  #!/bin/bash
-
   if [ "$(which docker-machine)" == "" ]; then
     echo "docker-machine does not exist on your machine!"
   else
