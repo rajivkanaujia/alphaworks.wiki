@@ -102,17 +102,17 @@ To clean / clean restart, find eclipse executable and run it with below mentione
 
 Installation of various items from Marketplace and their configuration 
 
-* [Installing and configuring Java on Mac](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20and%20configuring%20Java%20on%20Mac)
-* [Installing Homebrew](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20Homebrew)
-* [Installing Maven](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20Maven)
-* [Installing Ant](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20Ant)
-* [Installing Ruby DLTK for Eclipse](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20Ruby%20DLTK%20for%20Eclipse)
-* [Configure Eclipse for JavaScript (Node.js) development](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Configure%20Eclipse%20for%20JavaScript%20(Node.js)%20development)
-* [Configure Apache for Web Development](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Configure%20Apache%20for%20Web%20Development)
-* [Configure PHP for Web Development using Eclipse](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Configure%20PHP%20for%20Web%20Development%20using%20Eclipse)
-* [Installing python3 on Mac](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20python3%20on%20Mac)
-* [Installing AWS CLI via python3/pip3](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20AWS%20CLI%20via%20pip3%20and%20python3)
-* [Installing Apache 2.4 on Mac](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20Apache%202.4%20on%20Mac)
+* [Installing and configuring Java on Mac](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-and-configuring-Java-on-Mac)
+* [Installing Homebrew](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Homebrew)
+* [Installing Maven](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Maven)
+* [Installing Ant](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Ant)
+* [Installing Ruby DLTK for Eclipse](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Ruby-DLTK-for-Eclipse)
+* [Configure Eclipse for JavaScript (Node.js) development](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Eclipse-for-JavaScript-(Node.js)-development)
+* [Configure Apache for Web Development](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Apache-for-Web-Development)
+* [Configure PHP for Web Development using Eclipse](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-PHP-for-Web-Development-using-Eclipse)
+* [Installing python3 on Mac](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-python3-on-Mac)
+* [Installing AWS CLI via python3/pip3](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-AWS-CLI-via-pip3-and-python3)
+* [Installing Apache 2.4 on Mac](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Apache-2.4-on-Mac)
 
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
