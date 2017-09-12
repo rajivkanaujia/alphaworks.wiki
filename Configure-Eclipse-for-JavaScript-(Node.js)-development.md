@@ -1,3 +1,9 @@
+# Note
+* I have moved away from using Eclipse for Node development. 
+* The nodeclipse version is very old and that does not work with latest versions of Node if you want to use the debugger (e.g. --debug vs. --inspect etc)
+* I have started to use Visual Source Code for JavaScript/Node/ReactJS development work. 
+***
+
 # Background #
 I use Homebrew to install most of the items on Mac. To setup Eclipse development environment for Node, you need to install Node and nvm.
 
