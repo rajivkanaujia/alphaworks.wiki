@@ -8,8 +8,6 @@ MacOS is shipped with Apache HTTP Server. This wiki provides instructions on how
 * `$ whoami` on my Mac (Terminal app) resolves into rajiv. So the actual URL on my machine will be http://localhost/~rajiv/
 
 ```
-#!bash
-
     $ whoami
     rajiv
 ```
@@ -25,8 +23,6 @@ Get http://localhost working
 Check if the Apache webserver is up and running
 
 ```
-#!bash
-
     $ httpd -v
 ```
 
@@ -34,16 +30,12 @@ Check if the Apache webserver is up and running
 Basic commands to operate the webserver
 
 ```
-#!bash
-
     $ apachectl /? 
 ```
 
 Start the webserver
 
 ```
-#!bash
-
     $ sudo apachectl start 
 ```
 
@@ -58,8 +50,6 @@ Test if apache is working by testing on browser http://localhost. There are some
 Test the configuration using the command mentioned below. Fix errors. There are documented ways to fix various errors if you do a simple web search. At the end, http://localhost must work.
 
 ```
-#!bash
-
     $ apachectl configtest 
     AH00526: Syntax error on line 20 of /private/etc/apache2/extra/httpd-mpm.conf:
     Invalid command 'LockFile', perhaps misspelled or defined by a module not included in the server configuration
@@ -68,8 +58,6 @@ Test the configuration using the command mentioned below. Fix errors. There are 
 For the error above following section in the configuration was commented  and webserver restarted by using command `$ sudo apachectl restart`
 
 ```
-#!bash
-
     #
     # The accept serialization lock file MUST BE STORED ON A LOCAL DISK.
     #
@@ -85,19 +73,13 @@ For the error above following section in the configuration was commented  and we
 Retest the configuration
 
 ```
-#!bash
-
     $ apachectl configtest 
-
 ```
 
 Restart the apache if no errors are found
 
 ```
-#!bash
-
     $ sudo apachectl restart
-
 ```
 
 Check http://localhost and ensure you get a successful message
