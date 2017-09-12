@@ -4,8 +4,8 @@ Note: You will have to use "Terminal" program for executing some of the commands
 
 ---
 
-#Bluetooth#
-## Remove auto-connecting to a blue tooth audio device ##
+# Bluetooth
+## Remove auto-connecting to a blue tooth audio device
 
 ```
 $ sudo defaults write /Library/Preferences/com.apple.Bluetooth.plist DontPageAudioDevices 1
