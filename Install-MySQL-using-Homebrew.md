@@ -6,8 +6,6 @@ If you have previous MySQL installation on your Mac, please uninstall it. See [U
 Run following command on Terminal to update Homebrew and install MySQL
 
 ```
-#!bash
-
     $ brew update
     $ brew doctor
     $ brew upgrade
@@ -17,8 +15,6 @@ Run following command on Terminal to update Homebrew and install MySQL
 You will see message like following that indicates that the installation is not secure. We will secure the installation later as we go through the process.
 
 ```
-#!bash
-
     ==> Caveats
     We\'ve installed your MySQL database without a root password. To secure it run:
         mysql_secure_installation
@@ -31,8 +27,6 @@ Open two Terminals
 Terminal 1: use following command 
 
 ```
-#!bash
-
     $ mysql.server stop
     $ sudo fs_usage | grep my.cnf
 ```
@@ -40,8 +34,6 @@ Terminal 1: use following command
 Terminal 2: use command
 
 ```
-#!bash
-
     $ mysql.server restart
 ```
 
@@ -49,8 +41,6 @@ Find the potential location where my.cnf needs to be added.
 Three potential areas will be
 
 ```
-#!bash
-
     /usr/local/etc/my.cnf  -->  Global Access
     /usr/local/Cellar/mysql/5.7.18/my.cnf   --> Sever Level Access
     ~/.my.cnf   --> User Level Access
@@ -60,8 +50,6 @@ In my case the cnf was found at /usr/local/etc/my.cnf
 Now you have the location of my.cnf. Restart MySQL
 
 ```
-#!bash
-
     $ mysql.server restart
 ```
 
@@ -70,8 +58,6 @@ Now you have the location of my.cnf. Restart MySQL
 Secure your installation. Select good password and select Y for all the options. Keep the password safe. You will need it soon in the following steps. Execute the command below and select Y|y to all.
 
 ```
-#!bash
-
     $ mysql_secure_installation
 ```
 
@@ -79,16 +65,12 @@ Secure your installation. Select good password and select Y for all the options.
 Run command below to find out where the key MySQL directories are
 
 ```
-#!bash
-
     $ ps auxww|grep [m]ysqld
 ```
 
 Information like following can be obtained
 
 ```
-#!bash
-
     demon location - /usr/local/Cellar/mysql/5.7.18_1/bin/mysqld
     basedir=/usr/local/Cellar/mysql/5.7.18_1
     datadir=/usr/local/var/mysql
@@ -100,8 +82,6 @@ Information like following can be obtained
 For information on various log files, you can use the MySQL demon command like following 
 
 ```
-#!bash
-
     $ /usr/local/Cellar/mysql/5.7.18_1/bin/mysqld --verbose --help | grep '^log'
         log-bin                                    No default value)
         log-bin-index                              (No default value)
@@ -133,16 +113,12 @@ For information on various log files, you can use the MySQL demon command like f
 # Running MySQL as local user #
 
 ```
-#!bash
-
     $ mysql.server stop
 ```
 
 Unset the temporary directory 
 
 ```
-#!bash
-
     $ echo $TMPDIR
     $ unset TMPDIR
     $ echo $TMPDIR
@@ -151,16 +127,12 @@ Unset the temporary directory
 After you have run the command below, make sure that the folders in the command and whoami resolves into the right name
 
 ```
-#!bash
-
     $ whoami
 ```
 
 Execute command mentioned below. Validate the output in "echo" command before executing the actual command.
 
 ```
-#!bash
-
     $ echo mysqld -initialize --verbose --user=$(whoami) --basedir="$(brew --prefix mysql)" --datadir=/usr/local/var/mysql --tmpdir=/tmp
     $ mysqld -initialize --verbose --user=$(whoami) --basedir="$(brew --prefix mysql)" --datadir=/usr/local/var/mysql --tmpdir=/tmp
 ```
@@ -168,8 +140,6 @@ Execute command mentioned below. Validate the output in "echo" command before ex
 **FYI** - One of the older variant of the command is
 
 ```
-#!bash
-
     $ echo mysql_install_db --verbose --user=$(whoami) --basedir="$(brew --prefix mysql)" --datadir=/usr/local/var/mysql --tmpdir=/tmp
     $ mysql_install_db --verbose --user=$(whoami) --basedir="$(brew --prefix mysql)" --datadir=/usr/local/var/mysql --tmpdir=/tmp
 ```
@@ -179,8 +149,6 @@ Execute command mentioned below. Validate the output in "echo" command before ex
 Restart MySQL and run following commands to further secure the database
 
 ```
-#!bash
-
     $ mysql.server restart
     $ mysql -u root -p
 ```
@@ -188,8 +156,6 @@ Restart MySQL and run following commands to further secure the database
 Supply the password that was used to secure MySQL when "mysql_secure_installation" command was run. No users without 'a password or a host association' should exist in MySQL
 
 ```
-#!bash
-
     mysql> SELECT User, Host, authentication_string FROM mysql.user;
     +-----------+-----------+-------------------------------------------+
     | User      | Host      | authentication_string                     |
@@ -203,8 +169,6 @@ Supply the password that was used to secure MySQL when "mysql_secure_installatio
 To update password, use command like 
 
 ```
-#!bash
-
     mysql> update user set authentication_string=password('yournewpassword') where user='root';
     mysql> flush privileges;
 ```
@@ -213,8 +177,6 @@ To update password, use command like
 Change the 'root' user
 
 ```
-#!bash
-
     mysql> rename user 'root'@'localhost' to 'newAdminUser'@'localhost';
     mysql> rename user 'root'@'localhost' to 'rajiv'@'localhost';
 ```
@@ -222,8 +184,6 @@ Change the 'root' user
 Run the command below to see the change
 
 ```
-#!bash
-
     mysql> SELECT User, Host, authentication_string FROM mysql.user; 
     mysql> flush privileges;
     mysql> exit
@@ -232,8 +192,6 @@ Run the command below to see the change
 Reconfirm access.
 
 ```
-#!bash
-
     $ mysql -u rajiv -p
 ```
 
@@ -241,16 +199,12 @@ Reconfirm access.
 
 Stop the server
 ```
-#!bash
-
     $ mysql.server stop
 ```
 
 Make the changes to my.cnf as mentioned below -  
 
 ```
-#!bash
-
     # Default Homebrew MySQL server config
     [mysqld]
     # Only allow connections from localhost
@@ -266,8 +220,6 @@ Download the zip file
 Create Schema
 
 ```
-#!bash
-
     mysql> source ~/Downloads/sakila-db/sakila-schema.sql;
 ```
 
@@ -275,8 +227,6 @@ Create Schema
 Populate the database
 
 ```
-#!bash
-
     mysql> source ~/Downloads/sakila-db/sakila-data.sql;
 ```
 
@@ -285,8 +235,6 @@ Populate the database
 Select the database and see the tables 
 
 ```
-#!bash
-
     mysql> use sakila;
     mysql> show tables;
     mysql> select count(*) from film;
@@ -295,8 +243,6 @@ Select the database and see the tables
 ## Some interesting commands in MySQL command line ##
 
 ```
-#!bash
-
     mysql> show database;
     mysql> use databasename;
     mysql> show tables;
@@ -307,16 +253,12 @@ Select the database and see the tables
 Check the permission at the var/myaql folder
 
 ```
-#!bash
-
     $ ls -laF /usr/local/var/mysql/
 ```
 
 If it is owner by root you should change it mysql or your_user
 
 ```
-#!bash
-
     $ sudo chown -R mysql /usr/local/var/mysql/
 ```
 
@@ -324,8 +266,6 @@ If it is owner by root you should change it mysql or your_user
 Assuming you have setup the Sakila database. This section will let you create a guest users and grant it privileges to Sakila db.
 
 ```
-#!bash
-
     mysql> SELECT User, Host, authentication_string FROM mysql.user;
     +-----------+-----------+-------------------------------------------+
     | User      | Host      | authentication_string                     |
@@ -339,8 +279,6 @@ Assuming you have setup the Sakila database. This section will let you create a 
 ## Create a guest user ##
 
 ```
-#!bash
-
     mysql> create user guest identified by '******';
     Query OK, 0 rows affected (0.00 sec)
 
@@ -363,8 +301,6 @@ Assuming you have setup the Sakila database. This section will let you create a 
 Login back as guest
 
 ```
-#!bash
-
     $ mysql -u guest -p
 ```
 
@@ -372,8 +308,6 @@ Login back as guest
 Try to do an operation that should fail due to read only privilege
 
 ```
-#!bash
-
     mysql> desc rental;
 
     mysql> INSERT INTO rental(rental_date, inventory_id, customer_id, staff_id) 
@@ -386,8 +320,6 @@ Try to do an operation that should fail due to read only privilege
 # Install MySQL WorkBench #
 
 ```
-#!bash
-
     $ brew cask install mysqlworkbench
     ==> Downloading https://dev.mysql.com/get/Downloads/MySQLGUITools/mysql-workbench-community-6.3.9-osx-x86_64.dmg
     ######################################################################## 10.0%
@@ -402,8 +334,6 @@ Try to do an operation that should fail due to read only privilege
 # Sample my.cnf #
 
 ```
-#!bash
-    
     #
     # The MySQL database server configuration file.
     #
@@ -547,16 +477,12 @@ Try to do an operation that should fail due to read only privilege
 Login to MySQL
 
 ```
-#!bash
-
     $ mysql -u rajiv -p
 ```
 
 Run following commands 
 
 ```
-#!bash
-
     mysql> show databases;
     mysql> use sys;
     mysql> show tables;
@@ -566,8 +492,6 @@ Run following commands
 ## MySQL PID issues ##
 
 ```
-#!bash
-
     ERROR! The server quit without updating PID file
     ERROR! MySQL server PID file could not be found!
 ```
@@ -575,16 +499,12 @@ Run following commands
 Find the basedir of MySQL (see above installation sections). Run command 
 
 ```
-#!bash
-
     $ /usr/local/Cellar/mysql/5.7.18_1/support-files/mysql.server restart
 ```
 
 If the above fails, then Remove my.cnf or just back it up for now and restart
 
 ```
-#!bash
-
     $ sudo mv /usr/local/etc/my.cnf /usr/local/etc/my.cnf.bak
 ```
 
@@ -592,8 +512,6 @@ If the above fails, then Remove my.cnf or just back it up for now and restart
 Remove err files
 
 ```
-#!bash
-
     $ rm  /usr/local/var/mysql/*.err
 ```
 
@@ -601,8 +519,6 @@ Remove err files
 Run command like one mentioned below. If you see error message, then use the -p option.
 
 ```
-#!bash
-
     $ echo sudo tail -f $(mysql -Nse "SELECT @@log_error")
     ERROR 1045 (28000): Access denied for user 'rajiv'@'localhost' (using password: NO)
 
@@ -613,16 +529,12 @@ Run command like one mentioned below. If you see error message, then use the -p 
 The actual command that worked on my installation was:
 
 ```
-#!bash
-
     $ sudo tail -f $(mysql -p -Nse "SELECT @@log_error")
 ```
 
 or 
 
 ```
-#!bash
-
     $ sudo tail -f /usr/local/var/mysql/Rajivs-MacBook-Air.local.err
 ```
 
@@ -630,8 +542,6 @@ or
 
 
 ```
-#!bash
-
     mysql> show databases;
     +--------------------+
     | Database           |
@@ -648,8 +558,6 @@ or
 ## Check Version ##
 
 ```
-#!bash
-
     mysql> show variables like "%version%";
     +-------------------------+-----------------------+
     | Variable_name           | Value                 |
