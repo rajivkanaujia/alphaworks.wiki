@@ -4,8 +4,6 @@
 
 
 ```
-#!bash
-
     $ brew install python3
     Updating Homebrew...
     ==> Auto-updated Homebrew!
@@ -64,8 +62,6 @@
 
 
 ```
-#!bash
-
     $ pip install --upgrade setuptools
     -bash: pip: command not found
     13:51 $ pip3 install --upgrade setuptools
@@ -91,8 +87,6 @@
 
 
 ```
-#!bash
-
     export PATH=/usr/local/bin:$PATH
     export PATH=/usr/local/opt/sqlite/bin:$PATH
 ```
@@ -101,16 +95,12 @@
 
 
 ```
-#!bash
-
     $ source ~/.bash_profile
 ```
 
 ## Check the version of python3 and pip3 ##
 
 ```
-#!bash
-
     $ python3 --version
     Python 3.6.1
 
