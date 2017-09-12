@@ -1,6 +1,6 @@
 # Uninstall MySQL on MacOS #
 
-To reinstall MySQL, please see [Installing MySQL using Homebrew](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20MySQL%20using%20Homebrew)
+To reinstall MySQL, please see [Installing MySQL using Homebrew](https://github.com/rajivkanaujia/alphaworks/wiki/Install-MySQL-using-Homebrew)
 
 ## Steps to uninstall MySQL completely from MacOS ##
 
