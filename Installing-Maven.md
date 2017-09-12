@@ -3,8 +3,6 @@
 ## Run following command on Terminal ##
 
 ```
-#!bash
-
     $ brew update
     $ brew install maven
 ```
@@ -13,8 +11,6 @@
 The response will be similar to
 
 ```
-#!bash
-
     ==> Using the sandbox
     ==> Downloading https://www.apache.org/dyn/closer.cgi?path=maven/maven-3/3.5.0/binaries/apache-maven-3.5.0-bin.t
     ==> Best Mirror http://supergsego.com/apache/maven/maven-3/3.5.0/binaries/apache-maven-3.5.0-bin.tar.gz
@@ -25,8 +21,6 @@ The response will be similar to
 ## Check location of mvn ##
 
 ```
-#!bash
-
     $ which mvn
     /usr/local/bin/mvn
 ```
@@ -35,8 +29,6 @@ The response will be similar to
 Note the location of "Maven home" 
 
 ```
-#!bash
-
     $ mvn -v
     Apache Maven 3.5.0 (ff8f5e7444045639af65f6095c62210b5713f426; 2017-04-03T15:39:06-04:00)
     Maven home: /usr/local/Cellar/maven/3.5.0/libexec
@@ -50,8 +42,6 @@ Note the location of "Maven home"
 ## Configure .bash_profile ##
 
 ```
-#!bash
-
     export M2_HOME=/usr/local/Cellar/maven/3.5.0/libexec
     export M2=${M2_HOME}/bin
     export PATH=${PATH}:${M2_HOME}/bin
