@@ -55,7 +55,7 @@ Delete Eclipse artifacts from `~/Library/Preferences`, `~/Library/Caches/`,  `~/
 ```
 
 # Install Java #
-Install Java if you don't have it already installed. See [Installing and configuring Java on Mac](https://bitbucket.org/rajivkanaujia/alphaworkspub/wiki/Installing%20and%20configuring%20Java%20on%20Mac)
+Install Java if you don't have it already installed. See [Installing and configuring Java on Mac](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-and-configuring-Java-on-Mac)
 
 
 # Install Eclipse #
