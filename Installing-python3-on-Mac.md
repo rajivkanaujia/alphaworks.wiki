@@ -64,7 +64,10 @@
 ```
     $ pip install --upgrade setuptools
     -bash: pip: command not found
-    13:51 $ pip3 install --upgrade setuptools
+```
+    
+```
+    $ pip3 install --upgrade setuptools
     Collecting setuptools
       Using cached setuptools-35.0.1-py2.py3-none-any.whl
     Collecting packaging>=16.8 (from setuptools)
