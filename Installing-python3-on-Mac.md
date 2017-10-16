@@ -1,7 +1,7 @@
 # Install python3 via Homebrew #
 
 ## Run following command on Terminal ##
-
+This will take a while to run
 
 ```
     $ brew install python3
