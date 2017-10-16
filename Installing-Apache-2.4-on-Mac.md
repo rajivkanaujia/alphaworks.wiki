@@ -1,5 +1,6 @@
 # Background #
 
+Applicable for MacOS Sierra (version 10.12).  
 MacOS comes with its own out of the box installation of Apache HTTP Server. There are several pros and cons on using that installation. As you continue developing some serious code for Web Development, the need to further tweak the HTTP Server will become stronger and at that point
 This wiki lets users install Apache 2.4 via Homebrew
 
