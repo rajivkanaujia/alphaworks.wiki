@@ -94,3 +94,5 @@ $ chmod 400 id_rsa.pub 
 
 8. End
 	
+---
+**Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
