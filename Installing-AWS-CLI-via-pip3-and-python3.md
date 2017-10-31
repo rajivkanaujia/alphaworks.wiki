@@ -46,6 +46,7 @@ Check for these at ".aws" folder under your user home
     aws_access_key_id = AKIAIOSFODNN7EXAMPLE
     aws_secret_access_key = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 ```
+_**Note: The default profile should be for lower environment or with least privilege to avoid accidents.**_
 
 Create **another AWS CLI user profile** that uses another keys
 
@@ -58,6 +59,11 @@ Create **another AWS CLI user profile** that uses another keys
 ```
     $ aws ec2 describe-instances
     $ aws ec2 describe-instances --profile user2
+```
+
+## List of configured profiles ##
+```
+    $ cat  ~/.aws/credentials | grep "\["
 ```
 
 # Test #
