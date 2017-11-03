@@ -12,6 +12,8 @@ The wiki itself is actually a git repository, which means you can clone it, edit
 
 Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
 
+A list of them can be found at [Wiki Docs](https://github.com/rajivkanaujia/alphaworks#documentation)
+
 Have fun!
 
 Rajiv Kanaujia
