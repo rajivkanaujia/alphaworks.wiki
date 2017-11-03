@@ -50,7 +50,16 @@ $ diskutil list
 ```
 
 **Note**: `disk3` is the one in which I want to create two FAT32 partitions. 
-**Note**: `disk3` was formatted as NTFS. You can first use Mac Disk Utility to erase the disk, reformat it using right format.
+**Note**: `disk3` was formatted as NTFS. You can first use Mac Disk Utility to erase the disk, reformat it using right format. 
+**Note**: `disk3` currently cannot be partitioned. See the icon being grayed out. At the end of the excersise, you will be able to partition it. 
+
+<Creating two partitions on a USB Disk using Mac 001.png>
+
+<Creating two partitions on a USB Disk using Mac 002.png>
+
+If you get prompted to use the drive for Time Machine, select "Decide Later"
+<Creating two partitions on a USB Disk using Mac 003.png>
+
 
 ## Step 3 Reformat from NTFS to FAT32
 Using the command like one below, erase the disk 
@@ -69,6 +78,10 @@ Initialized /dev/rdisk3s2 as a 931 GB case-insensitive HFS Plus volume with a 81
 Mounting disk
 Finished erase on disk3
 ```
+
+## Step 4 Partition the USB Drive (disk3) 
+Now, you will be able to partition the disk using Disk Utility. 
+<Creating two partitions on a USB Disk using Mac 004.png>
 
 
 
