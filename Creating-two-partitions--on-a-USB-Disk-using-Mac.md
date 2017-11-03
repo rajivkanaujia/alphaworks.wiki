@@ -84,5 +84,5 @@ Now, you will be able to partition the disk using Disk Utility.
 <Creating two partitions on a USB Disk using Mac 004.png>
 
 
-
-
+---
+**Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
