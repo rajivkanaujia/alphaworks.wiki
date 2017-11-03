@@ -53,13 +53,13 @@ $ diskutil list
 **Note**: `disk3` was formatted as NTFS. You can first use Mac Disk Utility to erase the disk, reformat it using right format. 
 **Note**: `disk3` currently cannot be partitioned. See the icon being grayed out. At the end of the excersise, you will be able to partition it. 
 
-<Creating two partitions on a USB Disk using Mac 001.png>
+![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png)
 
-<Creating two partitions on a USB Disk using Mac 002.png>
+![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_002.00.png)
 
 If you get prompted to use the drive for Time Machine, select "Decide Later"
-<Creating two partitions on a USB Disk using Mac 003.png>
 
+![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_003.00.png)
 
 ## Step 3 Reformat from NTFS to FAT32
 Using the command like one below, erase the disk 
@@ -81,8 +81,7 @@ Finished erase on disk3
 
 ## Step 4 Partition the USB Drive (disk3) 
 Now, you will be able to partition the disk using Disk Utility. 
-<Creating two partitions on a USB Disk using Mac 004.png>
-
+![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png)
 
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
