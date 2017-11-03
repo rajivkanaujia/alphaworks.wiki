@@ -51,7 +51,7 @@ $ diskutil list
 
 **Note**: `disk3` is the one in which I want to create two FAT32 partitions. 
 **Note**: `disk3` was formatted as NTFS. You can first use Mac Disk Utility to erase the disk, reformat it using right format. 
-**Note**: `disk3` currently cannot be partitioned. See the icon being grayed out. At the end of the excersise, you will be able to partition it. 
+**Note**: `disk3` currently cannot be partitioned. See the icon being grayed out. At the end of the exercise, you will be able to partition it. 
 
 ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png)
 
