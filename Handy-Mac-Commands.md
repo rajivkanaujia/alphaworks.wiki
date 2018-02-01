@@ -60,7 +60,14 @@ $ open -a TextEdit filename
 ```
 $ open -a Brackets filename
 ```
+---
 
+# Remove duplicates in bash_history #
+
+```
+$ nl ~/.bash_history | sort -k 2  -k 1,1nr| uniq -f 1 | sort -n | cut -f 2 > unduped_history
+$ cp unduped_history ~/.bash_history
+```
 ---
 
 Note: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
