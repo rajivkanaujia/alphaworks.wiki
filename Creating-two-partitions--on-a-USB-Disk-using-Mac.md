@@ -84,7 +84,8 @@ Now, you will be able to partition the disk using Disk Utility.
 ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png)
 
 ---
-Note: If you get an error like
+#Note
+If you get an error like
 `MediaKit reports not enough space on device for requested operation.`
 
 Then run command like
