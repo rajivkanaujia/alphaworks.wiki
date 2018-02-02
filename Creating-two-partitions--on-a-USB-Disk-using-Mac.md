@@ -84,4 +84,32 @@ Now, you will be able to partition the disk using Disk Utility.
 ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png)
 
 ---
+Note: If you get an error like
+`MediaKit reports not enough space on device for requested operation.`
+
+Then run command like
+
+```
+$ diskutil unmountDisk force disk3
+Forced unmount of all volumes on disk3 was successful
+```
+
+Write zeros to the boot sector:
+
+```
+$ sudo dd if=/dev/zero of=/dev/disk3 bs=1024 count=1024
+Password:
+1024+0 records in
+1024+0 records out
+1048576 bytes transferred in 0.516867 secs (2028716 bytes/sec)
+```
+
+Remove the disk (detach the USB) and plug it in.
+
+You will get message like 
+The disk you inserted was not readable by this computer.
+
+Initialize the Disk
+
+---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
