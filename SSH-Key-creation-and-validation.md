@@ -1,3 +1,7 @@
+Keys mentioned here are sample keys and are not used in any development / production environments :-)
+
+***
+
 1. Create a directory where SSH keys will be stored
 ```
 $ mkdir ~/.ssh
