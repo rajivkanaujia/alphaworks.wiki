@@ -4,103 +4,10 @@ Ruby is shipped with MacOS.
 # Prerequisite #
 You have configured Apache and validated PHP via instructions at [Configure Apache for Web Development](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Apache-for-Web-Development) 
 
+
 # Enable debugging in PHP via Xdebug #
 The debugger will be used for debugging PHP code when used in conjunction with Eclipse IDE
-
-## Test PHP ##
-
-```
-    $ php -v
-    PHP 5.5.36 (cli) (built: May 29 2016 01:07:06) 
-    Copyright (c) 1997-2015 The PHP Group
-    Zend Engine v2.5.0, Copyright (c) 1998-2015 Zend Technologies
-```
-
-## Find the location of php.ini file in use ##
-
-```
-    $ php -i | grep "php.ini"
-    Configuration File (php.ini) Path => /etc
-```
-
-## Enable Debugging ##
-
-Check if Xdebug already exists in the php extension directory / folder
-       
-```
-    $ ls /usr/lib/php/extensions/
-    no-debug-non-zts-20121212
-
-```
-
-If `/usr/lib/php/extensions/no-debug-non-zts-20121212/` folder is present it means you don’t have to worry about anything just open your php.ini and make some changes.
-
-## Make changes to php.ini ##
-
-Earlier step showed you how to find the location of php.ini by using command `$ php -i | grep "php.ini"`
-    
-```
-    $ ls -lh /etc/php*
-    -rw-r--r--  1 root  wheel    22K May 29 04:08 /etc/php-fpm.conf.default
-    -r--r--r--  1 root  wheel    68K May 29 04:09 /etc/php.ini.default
-    -r--r--r--  1 root  wheel    68K Sep 28 17:06 /etc/php.ini.default-5.2-previous
-```
-
-		
-**Copy php.ini.default to php.ini**
-    
-```
-    $ cd /etc
-    $ sudo cp php.ini.default php.ini
-```
-
-**Edit php.ini**
-
-
-```
-    $ sudo nano php.ini
-```
-
-**At the end of the “Dynamic Extensions” section of the php.ini file, add following** 
-
-
-```
-    zend_extension=/usr/lib/php/extensions/no-debug-non-zts-20121212/xdebug.so
-```
-
-**At the end of php.ini**, add following
-	
-
-```
-    [xdebug]
-    xdebug.remote_enable=1
-    xdebug.remote_handler=dbgp
-    xdebug.remote_host=localhost
-    xdebug.remote_port=9000
-```
-
-	
-**Save the file**. Check to ensure the values are there
-
-```
-    $ cat php.ini | grep xdebug
-    zend_extension=/usr/lib/php/extensions/no-debug-non-zts-20121212/xdebug.so
-    [xdebug]
-    xdebug.remote_enable=1
-    xdebug.remote_handler=dbgp
-    xdebug.remote_host=localhost
-    xdebug.remote_port=9000
-```
-
-**Test if the debugger is configured**. Check for Xdebug
-
-```
-    $ php -v
-    PHP 5.5.36 (cli) (built: May 29 2016 01:07:06) 
-    Copyright (c) 1997-2015 The PHP Group
-    Zend Engine v2.5.0, Copyright (c) 1998-2015 Zend Technologies
-        with Xdebug v2.2.3, Copyright (c) 2002-2013, by Derick Rethans <-- See this
-```
+See https://github.com/rajivkanaujia/alphaworks/wiki/Enable-debugging-in-PHP-via-Xdebug 
 
 **Restart Apache**
 
