@@ -7,7 +7,7 @@ You have configured Apache and validated PHP via instructions at [Configure Apac
 
 # Enable debugging in PHP via Xdebug #
 The debugger will be used for debugging PHP code when used in conjunction with Eclipse IDE
-See https://github.com/rajivkanaujia/alphaworks/wiki/Enable-debugging-in-PHP-via-Xdebug 
+See [Enable debugging in PHP via Xdebug](https://github.com/rajivkanaujia/alphaworks/wiki/Enable-debugging-in-PHP-via-Xdebug)
 
 **Restart Apache**
 
