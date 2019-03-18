@@ -1,5 +1,8 @@
 # Installing Java and adding JAVA_HOME #
 Download Java from https://www.java.com/en/download/ 
+If you need to use Java for OS X 2017-001, install the [Legacy Java](https://support.apple.com/kb/DL1572?locale=en_US)
+
+
  
 ## Install latest version of Java ##
 Once you have installed Java, you should be able to type Java on the Terminal to get an output like - 
