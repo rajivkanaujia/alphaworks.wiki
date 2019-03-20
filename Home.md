@@ -18,7 +18,7 @@ Have fun!
 
 Rajiv Kanaujia
 
-http://lnkd.in/GnQJQW
+https://github.com/rajivkanaujia/alphaworks/wiki/about_rajiv
 
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
