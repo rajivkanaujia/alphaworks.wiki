@@ -16,9 +16,7 @@ A list of them can be found at [Wiki Docs](https://github.com/rajivkanaujia/alph
 
 Have fun!
 
-Rajiv Kanaujia
-
-https://github.com/rajivkanaujia/alphaworks/wiki/about_rajiv
+[Rajiv Kanaujia](https://github.com/rajivkanaujia/alphaworks/wiki/About-Rajiv)
 
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
