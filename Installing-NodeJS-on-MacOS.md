@@ -1,7 +1,26 @@
 # Background #
 Ran into issues due to having many versions of node, npm etc.
-So I wrote a `bash script` to take care installation. 
-I use Homebrew for most of my installations, unless brew does not have it. I have added several other modules/packages that I need for my development.
+So I wrote a `bash script` to take care of the installation. 
+I use Homebrew for most of my installations unless brew does not have it. I have added several other modules/packages that I need for my development.
+
+Some of the manual commands used for a clean machine are
+```
+    $ brew install -g node
+    $ brew install -g nvm
+    $ brew install -g npm
+    $ brew install -g yarn
+    $ brew install -g webpack
+    $ npm install -g express-generator
+    $ npm install -g serverless
+    $ npm install -g serverless-aws-documentation
+    $ npm install -g serverless-offline
+    $ npm install -g --save-dev lambda-local
+    $ npm install -g xmlhttprequest
+    $ npm install -g --save-dev typescript
+    $ npm install -g --save-dev eslint eslint-config-google
+    $ npm install -g npm-update-all
+```
+
 
 # Script #
 
