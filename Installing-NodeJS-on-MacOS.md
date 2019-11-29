@@ -13,7 +13,7 @@ I use Homebrew for most of my installations, unless brew does not have it. I hav
 
     echo "updating brew"
 
-    brew prune
+    brew cleanup
     brew update
     brew doctor
     brew upgrade
