@@ -11,7 +11,7 @@ Exceptional skills in:
 * Conflict Resolution and Motivation
 
 # PROFESSIONAL EXPERIENCE
-## BARRACUDA NETWORKS, Chelmsford, MA	May/2015 – Current
+## BARRACUDA NETWORKS, Chelmsford, MA	May/2015 – Oct/2019
 ### Senior Director, Cloud Operations
 Provide strategic vision & direction for SaaS platform, service tools, and operations of the Data Protection, MSP, MW and Sonian businesses. Lead changes to achieve stronger Security Compliance (SOC2, HIPAA, GDPR). Also responsible for CI/CD, SRE and SecOps functions. 
 * Deliver and operationalize Barracuda’s Cloud strategy. Plan, budget and continuously improve the next generation, highly secure cloud platform. 
