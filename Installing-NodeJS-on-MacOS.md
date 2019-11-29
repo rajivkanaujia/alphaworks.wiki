@@ -18,8 +18,6 @@ I use Homebrew for most of my installations, unless brew does not have it. I hav
     brew doctor
     brew upgrade
     mkdir ~/.nvm
-    mkdir ~/.nvm
-    mkdir ~/.nvm
     mkdir ~/.bower
     mkdir ~/.npmrc
     mkdir ~/.npm
