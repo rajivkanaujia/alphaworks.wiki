@@ -4,7 +4,7 @@ I was really apprehensive regarding using Homebrew to manages installations on M
 # Install Homebrew on Mac #
 
 ```
-    $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+$ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```
 
 Running the above command for the first time will result in creating various directories. 
