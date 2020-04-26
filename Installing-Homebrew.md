@@ -4,7 +4,7 @@ I was really apprehensive regarding using Homebrew to manages installations on M
 # Install Homebrew on Mac #
 
 ```
-    $ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install )"
+    $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```
 
 Running the above command for the first time will result in creating various directories. 
@@ -21,7 +21,7 @@ Running the above command for the first time will result in creating various dir
 /usr/local/share
 /usr/local/share/man
 /usr/local/share/man/man1
-==> The following existing directories will have their owner set to <user>:
+==> The following existing directories will have their owner set to rajiv:
 /usr/local/bin
 /usr/local/share
 /usr/local/share/man
