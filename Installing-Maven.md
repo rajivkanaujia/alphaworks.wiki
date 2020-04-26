@@ -11,11 +11,17 @@
 The response will be similar to
 
 ```
-    ==> Using the sandbox
-    ==> Downloading https://www.apache.org/dyn/closer.cgi?path=maven/maven-3/3.5.0/binaries/apache-maven-3.5.0-bin.t
-    ==> Best Mirror http://supergsego.com/apache/maven/maven-3/3.5.0/binaries/apache-maven-3.5.0-bin.tar.gz
+    Updating Homebrew...
+    ==> Auto-updated Homebrew!
+    Updated 1 tap (homebrew/core).
+    ==> Updated Formulae
+    nushell
+
+    ==> Downloading https://www.apache.org/dyn/closer.lua?path=maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin
+    ==> Downloading from https://downloads.apache.org/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
     ######################################################################## 100.0%
-    🍺  /usr/local/Cellar/maven/3.5.0: 106 files, 9.8MB, built in 15 seconds
+    🍺  /usr/local/Cellar/maven/3.6.3_1: 87 files, 10.7MB, built in 7 seconds
+
 ```
 
 ## Check location of mvn ##
@@ -30,21 +36,23 @@ Note the location of "Maven home"
 
 ```
     $ mvn -v
-    Apache Maven 3.5.0 (ff8f5e7444045639af65f6095c62210b5713f426; 2017-04-03T15:39:06-04:00)
-    Maven home: /usr/local/Cellar/maven/3.5.0/libexec
-    Java version: 1.8.0_60, vendor: Oracle Corporation
-    Java home: /Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/jre
+    Apache Maven 3.6.3 (cecedd343002696d0abb50b32b541b8a6ba2883f)
+    Maven home: /usr/local/Cellar/maven/3.6.3_1/libexec
+    Java version: 14.0.1, vendor: Oracle Corporation, runtime: /Library/Java/JavaVirtualMachines/jdk-14.0.1.jdk/Contents/Home
     Default locale: en_US, platform encoding: UTF-8
-    OS name: "mac os x", version: "10.12.5", arch: "x86_64", family: "mac"
+    OS name: "mac os x", version: "10.15.4", arch: "x86_64", family: "Mac"
+
 ```
 
 
 ## Configure .bash_profile ##
 
 ```
-    export M2_HOME=/usr/local/Cellar/maven/3.5.0/libexec
-    export M2=${M2_HOME}/bin
-    export PATH=${PATH}:${M2_HOME}/bin
+export M2_HOME=/usr/local/Cellar/maven/3.6.3_1/libexec
+export M2=${M2_HOME}/bin
+export PATH=${PATH}:${M2_HOME}/bin
+[ -d $M2_HOME ] && echo "    Directory $M2_HOME exists." || echo "    Error: Directory $M2_HOME does not exists."
+
 ```
 
 ---
