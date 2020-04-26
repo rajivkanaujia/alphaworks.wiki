@@ -77,22 +77,29 @@ The response will be similar to one below. Note the location of "ant",
 
 ```
     $ ant -version
-    Apache Ant(TM) version 1.10.1 compiled on February 2 2017
+    Apache Ant(TM) version 1.10.7 compiled on September 1 2019
 ```
 
 
 ## Configure .bash_profile ##
 
 ```
-    export ANT_HOME=/usr/local/Cellar/ant/1.10.1
+    export ANT_HOME=/usr/local/Cellar/ant/1.10.7_1
     export PATH=${PATH}:${ANT_HOME}/bin
+```
+
+Add following in your .bash_profile to check for the ANT_HOME folder to exist. Error could also mean that you have upgraded and not update your .bash_profile
+
+```
+
+[ -d $ANT_HOME ] && echo "    Directory $ANT_HOME exists." || echo "    Error: Directory $ANT_HOME does not exists."
+
 ```
 
 # Handling errors #
 
+
 ## Error at -version command ##
-
-
 ```
     $ ant -version
     Error: Could not find or load main class org.apache.tools.ant.launch.Launcher
