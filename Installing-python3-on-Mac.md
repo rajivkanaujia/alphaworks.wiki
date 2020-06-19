@@ -1,5 +1,14 @@
 # Install python3 via Homebrew #
 
+Use this to install Python 3 if your Mac does not come with it. Run following command and check the output
+
+```
+    $ python3 --version
+      Python 3.7.3
+```
+
+If you don't have it installed, continue to install it.
+
 ## Run following command on Terminal ##
 This will take a while to run
 
