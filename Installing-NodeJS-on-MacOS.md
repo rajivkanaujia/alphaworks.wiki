@@ -3,7 +3,7 @@ Ran into issues due to having many versions of node, npm etc.
 So I wrote a `bash script` to take care of the installation. 
 I use Homebrew for most of my installations unless brew does not have it. I have added several other modules/packages that I need for my development.
 
-Some of the manual commands used for a clean machine are mentioned below. 
+Some of the manual commands used for a clean machine are mentioned below. Web search these to learn more about them
 Basic stuff
 ```
     $ brew install -g node
@@ -24,8 +24,6 @@ Other optional items
     $ npm install -g serverless-offline
     $ npm install -g --save-dev lambda-local
     $ npm install -g xmlhttprequest
-    $ npm install -g --save-dev typescript
-    $ npm install -g --save-dev eslint eslint-config-google
 ```
 
 
