@@ -62,11 +62,24 @@ $ open -a Brackets filename
 ```
 ---
 
-# Remove duplicates in bash_history #
+# Remove duplicate lines from files preserving their order 
+
+I use this a lot for cleaning up my `.bash_history`
 
 ```
-$ nl ~/.bash_history | sort -k 2  -k 1,1nr| uniq -f 1 | sort -n | cut -f 2 > unduped_history
-$ cp unduped_history ~/.bash_history
+$ cp current_file current_file_backup
+$ awk '!visited[]++' current_file > deduplicated_current_file`
+$ cp deduplicated_current_file current_file
+```
+
+# Remove duplicate lines from files WITHOUT preserving their order 
+
+I rarely use this for cleaning up my `.bash_history` as I would like to keep the sort order.
+
+```
+$ cp current_file current_file_backup
+$ nl current_file | sort -k 2  -k 1,1nr| uniq -f 1 | sort -n | cut -f 2 > deduplicated_sorted_current_file
+$ cp deduplicated_sorted_current_file current_file
 ```
 ---
 
