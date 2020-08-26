@@ -6,7 +6,7 @@ There are few good ways to remove Docker from MacOs. Some of them are
 * [boot2docker uninstall](https://github.com/boot2docker/osx-installer/blob/master/uninstall.sh)
 * Uninstall VirtualBox by downloading the *.dmg of VirtualBox for your version and click on the uninstall tool in that dmg.
 
-I ran into issues and had to customize mine. 
+I ran into issues and had to customize mine.
 
 # Script for removing Docker from Mac
 
@@ -38,11 +38,11 @@ I ran into issues and had to customize mine.
     echo "Removing boot2docker ISO and socket files..."
     rm -rf ~/.boot2docker
     sudo rm -rf /usr/local/share/boot2docker
-    
+
     echo "Removing boot2docker OSX files..."
     sudo rm -f /private/var/db/receipts/io.boot2docker.*
     sudo rm -f /private/var/db/receipts/io.boot2dockeriso.*
-    
+
     echo "Removing boot2docker SSH keys..."
     rm -f ~/.ssh/id_boot2docker*
   fi
@@ -52,15 +52,15 @@ I ran into issues and had to customize mine.
   else
     echo "Installing rmtree on your machine!"
     brew tap beeftornado/rmtree
-    
+
     echo "Using rmtree to remove docker etc.!"
     # loop thru count of items to remove
-    for ((i=1;i<=5;i++)); 
-      do 
+    for ((i=1;i<=5;i++));
+      do
         if [ "$(brew list | grep docker)" != "" ]; then
           brew rmtree docker
         fi
-        
+
         if [ "$(brew list | grep docker-compose)" != "" ]; then
           brew rmtree docker-compose
         fi
@@ -80,10 +80,10 @@ I ran into issues and had to customize mine.
 
     echo "Using brew uninstall --force --ignore-dependencies to remove docker etc.!"
     brew uninstall --force --ignore-dependencies docker
-    brew uninstall --force --ignore-dependencies docker-compose 
-    brew uninstall --force --ignore-dependencies docker-machine 
+    brew uninstall --force --ignore-dependencies docker-compose
+    brew uninstall --force --ignore-dependencies docker-machine
     brew uninstall --force --ignore-dependencies docker-machine-driver-xhyve
-    brew uninstall --force --ignore-dependencies xhyve 
+    brew uninstall --force --ignore-dependencies xhyve
     brew cask uninstall --force --ignore-dependencies virtualbox
 
     brew doctor

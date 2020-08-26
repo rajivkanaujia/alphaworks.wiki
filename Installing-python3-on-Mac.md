@@ -177,7 +177,7 @@ This will take a while to run
     $ pip install --upgrade setuptools
     -bash: pip: command not found
 ```
-    
+
 ```
     $ pip3 install --upgrade setuptools
     Collecting setuptools
@@ -197,7 +197,7 @@ This will take a while to run
     Successfully installed appdirs-1.4.3 packaging-16.8 pyparsing-2.2.0 setuptools-35.0.1 six-1.10.0
 ```
 
- 
+
 # Make changes to path #
 
 

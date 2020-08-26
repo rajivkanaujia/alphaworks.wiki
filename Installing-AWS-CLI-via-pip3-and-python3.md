@@ -7,13 +7,11 @@
 
 # Install AWS CLI via pip3 #
 
-
 ```
     $ pip3 install --user --upgrade awscli
 ```
 
 Make changes to path and adjust for correct bin directory for Python3
-
 
 ```
     export PATH=~/.local/bin:~/Library/Python/3.6/bin:$PATH

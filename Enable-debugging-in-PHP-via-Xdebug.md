@@ -20,7 +20,7 @@ The debugger will be used for debugging PHP code
 ## Enable Debugging ##
 
 Check if Xdebug already exists in the php extension directory / folder
-       
+
 ```
     $ ls /usr/lib/php/extensions/
     no-debug-non-zts-20160303
@@ -32,7 +32,7 @@ If `/usr/lib/php/extensions/no-debug-non-zts-20160303/` folder is present it mea
 ## Make changes to php.ini ##
 
 Earlier step showed you how to find the location of php.ini by using command `$ php -i | grep "php.ini"`
-    
+
 ```
     $ ls -lh /etc/php*
     -rw-r--r--  1 root  wheel   4.3K Aug 17  2018 /etc/php-fpm.conf.default
@@ -43,9 +43,9 @@ Earlier step showed you how to find the location of php.ini by using command `$ 
     -rw-------  1 root  wheel    69K Aug 20  2018 /etc/php.ini.save
 ```
 
-		
+
 **Copy php.ini.default to php.ini**
-    
+
 ```
     $ cd /etc
     $ sudo cp php.ini.default php.ini
@@ -58,7 +58,7 @@ Earlier step showed you how to find the location of php.ini by using command `$ 
     $ sudo nano php.ini
 ```
 
-**At the end of the “Dynamic Extensions” section of the php.ini file, add following** 
+**At the end of the “Dynamic Extensions” section of the php.ini file, add following**
 
 
 ```
@@ -66,7 +66,7 @@ Earlier step showed you how to find the location of php.ini by using command `$ 
 ```
 
 **At the end of php.ini**, add following
-	
+
 
 ```
     [xdebug]
@@ -76,7 +76,7 @@ Earlier step showed you how to find the location of php.ini by using command `$ 
     xdebug.remote_port=9000
 ```
 
-	
+
 **Save the file**. Check to ensure the values are there
 
 ```

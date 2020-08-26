@@ -1,7 +1,7 @@
 # Note
-* I have moved away from using Eclipse for Node development. 
+* I have moved away from using Eclipse for Node development.
 * The nodeclipse version is very old and that does not work with latest versions of Node if you want to use the debugger (e.g. --debug vs. --inspect etc)
-* I have started to use Visual Source Code for JavaScript/Node/ReactJS development work. 
+* I have started to use Visual Source Code for JavaScript/Node/ReactJS development work.
 ***
 
 # Background #
@@ -63,8 +63,8 @@ if `~/Development/workspace/jsproject` is your folder where all the JavaScript a
   In Eclipse/Enide select File -> Import... -> General / Existing Projects into Workspace
   and enter project directory: /Users/rajiv/Development/jsproject
 
-    Visit http://www.nodeclipse.org/ for News, post Shares, Installing details, Features list, 
-  Usage (incl Video, Demo) with all shortcuts, Help and Hints, Support options, Where Helping needed, 
+    Visit http://www.nodeclipse.org/ for News, post Shares, Installing details, Features list,
+  Usage (incl Video, Demo) with all shortcuts, Help and Hints, Support options, Where Helping needed,
   How to thank and Contact us, also History page.
 ```
 ---

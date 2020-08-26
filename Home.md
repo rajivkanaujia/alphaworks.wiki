@@ -2,12 +2,12 @@ Welcome to the alphaworks wiki!
 
 # Welcome
 
-Welcome to my public wiki! As part of my personal work in writing software, I want to share the information I have gathered to other developers, hoping they benefit from such information. 
+Welcome to my public wiki! As part of my personal work in writing software, I want to share the information I have gathered to other developers, hoping they benefit from such information.
 
 
 ## Wiki features
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. 
+This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax.
 The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
 
 Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.

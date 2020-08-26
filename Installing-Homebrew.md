@@ -1,5 +1,5 @@
 # Background #
-I was really apprehensive regarding using Homebrew to manages installations on Mac. Eventually, as I used it more and more, I found out that Homebrew is a better way to manage various installations on Mac and I can reinstall (various) software and configure them on Mac multiple times with ease. 
+I was really apprehensive regarding using Homebrew to manages installations on Mac. Eventually, as I used it more and more, I found out that Homebrew is a better way to manage various installations on Mac and I can reinstall (various) software and configure them on Mac multiple times with ease.
 
 # Install Homebrew on Mac #
 
@@ -7,7 +7,7 @@ I was really apprehensive regarding using Homebrew to manages installations on M
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```
 
-Running the above command for the first time will result in creating various directories. 
+Running the above command for the first time will result in creating various directories.
 ```
 ==> This script will install:
 /usr/local/bin/brew
@@ -54,7 +54,7 @@ Press RETURN to continue or any other key to abort
 
 # Manage Dependencies during uninstalls #
 * I use rmtree that uninstalls dependencies.
-* See https://github.com/beeftornado/homebrew-rmtree 
+* See https://github.com/beeftornado/homebrew-rmtree
 * Just type following on the Terminal and you are good to use it.
 
 ```
@@ -63,7 +63,7 @@ Press RETURN to continue or any other key to abort
 ```
 
 
-* Some important commands for brew beside "install" are 
+* Some important commands for brew beside "install" are
 
 ```
     $ brew list

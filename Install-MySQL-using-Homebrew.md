@@ -24,7 +24,7 @@ You will see message like following that indicates that the installation is not 
 
 Open two Terminals
 
-Terminal 1: use following command 
+Terminal 1: use following command
 
 ```
     $ mysql.server stop
@@ -37,7 +37,7 @@ Terminal 2: use command
     $ mysql.server restart
 ```
 
-Find the potential location where my.cnf needs to be added. 
+Find the potential location where my.cnf needs to be added.
 Three potential areas will be
 
 ```
@@ -46,7 +46,7 @@ Three potential areas will be
     ~/.my.cnf   --> User Level Access
 ```
 
-In my case the cnf was found at /usr/local/etc/my.cnf 
+In my case the cnf was found at /usr/local/etc/my.cnf
 Now you have the location of my.cnf. Restart MySQL
 
 ```
@@ -79,7 +79,7 @@ Information like following can be obtained
     datadir=/usr/local/var/mysql
 ```
 
-For information on various log files, you can use the MySQL demon command like following 
+For information on various log files, you can use the MySQL demon command like following
 
 ```
     $ /usr/local/Cellar/mysql/5.7.18_1/bin/mysqld --verbose --help | grep '^log'
@@ -116,7 +116,7 @@ For information on various log files, you can use the MySQL demon command like f
     $ mysql.server stop
 ```
 
-Unset the temporary directory 
+Unset the temporary directory
 
 ```
     $ echo $TMPDIR
@@ -166,7 +166,7 @@ Supply the password that was used to secure MySQL when "mysql_secure_installatio
     2 rows in set (0.01 sec)
 ```
 
-To update password, use command like 
+To update password, use command like
 
 ```
     mysql> update user set authentication_string=password('yournewpassword') where user='root';
@@ -184,7 +184,7 @@ Change the 'root' user
 Run the command below to see the change
 
 ```
-    mysql> SELECT User, Host, authentication_string FROM mysql.user; 
+    mysql> SELECT User, Host, authentication_string FROM mysql.user;
     mysql> flush privileges;
     mysql> exit
 ```
@@ -202,7 +202,7 @@ Stop the server
     $ mysql.server stop
 ```
 
-Make the changes to my.cnf as mentioned below -  
+Make the changes to my.cnf as mentioned below -
 
 ```
     # Default Homebrew MySQL server config
@@ -214,8 +214,8 @@ Make the changes to my.cnf as mentioned below -
 
 # Install a sample database #
 
-Sakila is one of the sample database 
-Visit https://dev.mysql.com/doc/sakila/en/sakila-installation.html 
+Sakila is one of the sample database
+Visit https://dev.mysql.com/doc/sakila/en/sakila-installation.html
 Download the zip file
 Create Schema
 
@@ -232,7 +232,7 @@ Populate the database
 
 
 
-Select the database and see the tables 
+Select the database and see the tables
 
 ```
     mysql> use sakila;
@@ -340,7 +340,7 @@ Try to do an operation that should fail due to read only privilege
     # You can copy this to one of:
     # - "/etc/mysql/my.cnf" to set global options,
     # - "~/.my.cnf" to set user-specific options.
-    # 
+    #
     # One can use all long options that the program supports.
     # Run program with --help to get a list of available options and with
     # --print-defaults to see which it would actually understand and use.
@@ -349,9 +349,9 @@ Try to do an operation that should fail due to read only privilege
     # http://dev.mysql.com/doc/mysql/en/server-system-variables.html
 
     # This will be passed to all mysql clients
-    # It has been reported that passwords should be enclosed with 
+    # It has been reported that passwords should be enclosed with
     # ticks/quotes escpecially if they contain "#" chars...
-    # Remember to edit /etc/mysql/debian.cnf when changing 
+    # Remember to edit /etc/mysql/debian.cnf when changing
     # the socket location.
     [client]
     port        = 3306
@@ -360,7 +360,7 @@ Try to do an operation that should fail due to read only privilege
     # Here is entries for some specific programs
     # The following values assume you have at least 32M ram
 
-    # This was formally known as [safe_mysqld]. Both versions 
+    # This was formally known as [safe_mysqld]. Both versions
     # are currently parsed.
     [mysqld_safe]
     #socket     = /var/run/mysqld/mysqld.sock
@@ -373,8 +373,8 @@ Try to do an operation that should fail due to read only privilege
 
     #
     # * IMPORTANT
-    #   If you make changes to these settings and your system uses 
-    #   apparmor, you may also need to also adjust 
+    #   If you make changes to these settings and your system uses
+    #   apparmor, you may also need to also adjust
     #   /etc/apparmor.d/usr.sbin.mysqld.
     #
 
@@ -423,10 +423,10 @@ Try to do an operation that should fail due to read only privilege
     #long_query_time = 2
     #log-queries-not-using-indexes
     #
-    # The following can be used as easy to replay backup logs or 
+    # The following can be used as easy to replay backup logs or
     # for replication.
-    # note: if you are setting up a replication slave, see 
-    #       README.Debian about other settings you may need 
+    # note: if you are setting up a replication slave, see
+    #       README.Debian about other settings you may need
     #       to change.
     #server-id          = 1
     #log_bin            = /var/log/mysql/mysql-bin.log
@@ -480,7 +480,7 @@ Login to MySQL
     $ mysql -u rajiv -p
 ```
 
-Run following commands 
+Run following commands
 
 ```
     mysql> show databases;
@@ -496,7 +496,7 @@ Run following commands
     ERROR! MySQL server PID file could not be found!
 ```
 
-Find the basedir of MySQL (see above installation sections). Run command 
+Find the basedir of MySQL (see above installation sections). Run command
 
 ```
     $ /usr/local/Cellar/mysql/5.7.18_1/support-files/mysql.server restart
@@ -532,7 +532,7 @@ The actual command that worked on my installation was:
     $ sudo tail -f $(mysql -p -Nse "SELECT @@log_error")
 ```
 
-or 
+or
 
 ```
     $ sudo tail -f /usr/local/var/mysql/Rajivs-MacBook-Air.local.err

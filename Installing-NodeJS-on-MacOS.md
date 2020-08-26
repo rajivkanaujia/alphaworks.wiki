@@ -1,6 +1,6 @@
 # Background #
 Ran into issues due to having many versions of node, npm etc.
-So I wrote a `bash script` to take care of the installation. 
+So I wrote a `bash script` to take care of the installation.
 I use Homebrew for most of my installations unless brew does not have it. I have added several other modules/packages that I need for my development.
 
 Some of the manual commands used for a clean machine are
@@ -28,7 +28,7 @@ Some of the manual commands used for a clean machine are
 ```
     #!/bin/bash
 
-    # remember to add execute privileges to sh via chmod +x 
+    # remember to add execute privileges to sh via chmod +x
 
     echo "updating brew"
 

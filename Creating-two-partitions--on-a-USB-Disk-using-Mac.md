@@ -11,12 +11,12 @@
 # Steps
 
 ## Step 1 Attach the USB Drive
-Attach the USB drive that you want to use to create two partitions. 
-My Mac already has two disks. This USB drive will become the third disk. This example uses a Mac that has two disks, and the third one is the USB drive. 
+Attach the USB drive that you want to use to create two partitions.
+My Mac already has two disks. This USB drive will become the third disk. This example uses a Mac that has two disks, and the third one is the USB drive.
 
 ## Step 2 Find information about all the disk/drives on your Mac
 Open Terminal.
-Find out details about all the disks using the command `diskutil list` 
+Find out details about all the disks using the command `diskutil list`
 
 ```
 $ diskutil list
@@ -49,9 +49,9 @@ $ diskutil list
    1:               Windows_NTFS Secure_HDD              750.2 GB   disk3s1
 ```
 
-**Note**: `disk3` is the one in which I want to create two FAT32 partitions. 
-**Note**: `disk3` was formatted as NTFS. You can first use Mac Disk Utility to erase the disk, reformat it using right format. 
-**Note**: `disk3` currently cannot be partitioned. See the icon being grayed out. At the end of the exercise, you will be able to partition it. 
+**Note**: `disk3` is the one in which I want to create two FAT32 partitions.
+**Note**: `disk3` was formatted as NTFS. You can first use Mac Disk Utility to erase the disk, reformat it using right format.
+**Note**: `disk3` currently cannot be partitioned. See the icon being grayed out. At the end of the exercise, you will be able to partition it.
 
 ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png)
 
@@ -62,7 +62,7 @@ If you get prompted to use the drive for Time Machine, select "Decide Later"
 ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_003.00.png)
 
 ## Step 3 Reformat from NTFS to FAT32
-Using the command like one below, erase the disk 
+Using the command like one below, erase the disk
 ```
 $ diskutil eraseDisk JHFS+ <volume name> <disk_name>
 ```
@@ -79,8 +79,8 @@ Mounting disk
 Finished erase on disk3
 ```
 
-## Step 4 Partition the USB Drive (disk3) 
-Now, you will be able to partition the disk using Disk Utility. 
+## Step 4 Partition the USB Drive (disk3)
+Now, you will be able to partition the disk using Disk Utility.
 ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png)
 
 ---
@@ -107,7 +107,7 @@ Password:
 
 Remove the disk (detach the USB) and plug it in.
 
-You will get message like 
+You will get message like
 The disk you inserted was not readable by this computer.
 
 Initialize the Disk

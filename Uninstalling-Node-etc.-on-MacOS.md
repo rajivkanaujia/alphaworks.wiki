@@ -9,7 +9,7 @@ I use Homebrew for most of my installations, unless brew does not have it.
 ```
     #!/bin/bash
 
-    # remember to add execute privileges to sh via chmod +x 
+    # remember to add execute privileges to sh via chmod +x
 
     echo "Using brew to uninstall node etc..."
     brew rmtree yarn webpack node nvm npm

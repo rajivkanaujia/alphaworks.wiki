@@ -1,8 +1,8 @@
 # Getting Eclipse Ready for Ruby Development #
-Ruby is shipped with MacOS. 
+Ruby is shipped with MacOS.
 
 # Prerequisite #
-You have configured Apache and validated PHP via instructions at [Configure Apache for Web Development](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Apache-for-Web-Development) 
+You have configured Apache and validated PHP via instructions at [Configure Apache for Web Development](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Apache-for-Web-Development)
 
 
 # Enable debugging in PHP via Xdebug #
@@ -15,9 +15,9 @@ See [Enable debugging in PHP via Xdebug](https://github.com/rajivkanaujia/alphaw
     $ sudo apachectl restart 
 ```
 
-**TEST** using inprivate mode or inprivate browsing -->  Visit http://localhost/~rajiv/phpinfo.php and check for following values. 
+**TEST** using inprivate mode or inprivate browsing -->  Visit http://localhost/~rajiv/phpinfo.php and check for following values.
 
-If the values are same as mentioned below, you have configured the debugger accurately. 
+If the values are same as mentioned below, you have configured the debugger accurately.
 
 Don't forget to replace the localhost url with your actual URL (http://localhost/~<whoami>/phpinfo.php)
 
@@ -35,31 +35,31 @@ Go to Help --> Marketplace and search for PHP Development
 ## Install PDT ##
 
 ![php_001.png](https://bitbucket.org/repo/Lorr5e5/images/154876671-php_001.png)
-		
+
 ## Configuring PHP installation in Eclipse ##
 
-It is assumed that you have successfully configured Apache  to enable PHP development and installed PDT in Eclipse. 
-Create a folder/directory `~/Sites/AlphaWorksPHP/` This is the location where all sample PHP code will be written/deployed. 
+It is assumed that you have successfully configured Apache  to enable PHP development and installed PDT in Eclipse.
+Create a folder/directory `~/Sites/AlphaWorksPHP/` This is the location where all sample PHP code will be written/deployed.
 
-Open Eclipse Preference. 
+Open Eclipse Preference.
 
-Configure PHP Server  
+Configure PHP Server
 
 Preference --> PHP --> Servers
-	
+
 ![php_002.png](https://bitbucket.org/repo/Lorr5e5/images/2392130413-php_002.png)
 
 Select the top one and click Edit. Update the "Document Root"
-			
+
 ![php_003.png](https://bitbucket.org/repo/Lorr5e5/images/1665542653-php_003.png)
 
-		
+
 ## Configure Debugger ##
 
 Go to Debugger Tab. Select Xdebug and confirm the port. Click "Finish" button once done.
 
 ![php_004.png](https://bitbucket.org/repo/Lorr5e5/images/2463385736-php_004.png)
-			
+
 ## Configure Path Mapping ##
 
 Go to Path Mapping tab and select the location where sample PHP code will be written or deployed.
@@ -79,12 +79,12 @@ Click Finish button
 Preference --> PHP --> Debug
 Check Server Settings. Ensure right PHP Server is selected
 
-![php_007.png](https://bitbucket.org/repo/Lorr5e5/images/3991234864-php_007.png)	
-			
+![php_007.png](https://bitbucket.org/repo/Lorr5e5/images/3991234864-php_007.png)
+
 ## Configure PHP Executable ##
 
 Using Terminal, execute following command to find the location of PHP executable and php.ini
-    
+
 ```
     $ which php
     /usr/bin/php
@@ -95,8 +95,8 @@ Using Terminal, execute following command to find the location of PHP executable
 
 ```
 
-Go to Eclipse Preference --> PHP --> PHP Executables 
-Click Add button to add PHP executable 
+Go to Eclipse Preference --> PHP --> PHP Executables
+Click Add button to add PHP executable
 
 ![php_008.png](https://bitbucket.org/repo/Lorr5e5/images/1032468314-php_008.png)
 

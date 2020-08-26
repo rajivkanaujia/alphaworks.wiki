@@ -1,5 +1,5 @@
 # Getting Eclipse Ready for Ruby Development #
-Ruby is shipped with MacOS. 
+Ruby is shipped with MacOS.
 
 # Prerequisite #
 

@@ -32,7 +32,7 @@ The response will be similar to
 ```
 
 ## Check the version using mvn ##
-Note the location of "Maven home" 
+Note the location of "Maven home"
 
 ```
     $ mvn -v

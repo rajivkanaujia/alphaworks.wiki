@@ -9,7 +9,7 @@ Note: You will have to use "Terminal" program for executing some of the commands
 
 ```
 $ sudo defaults write /Library/Preferences/com.apple.Bluetooth.plist DontPageAudioDevices 1
-``` 
+```
 
 ---
  
@@ -20,7 +20,7 @@ $ sudo defaults write /Library/Preferences/com.apple.Bluetooth.plist DontPageAud
 $ killall Finder
 $ defaults write com.apple.Finder AppleShowAllFiles YES
 $ killall Finder
-``` 
+```
  
 ## Hide hidden files ##
 
@@ -28,7 +28,7 @@ $ killall Finder
 $ killall Finder
 $ defaults write com.apple.Finder AppleShowAllFiles NO
 $ killall Finder
-``` 
+```
 
 ---
   

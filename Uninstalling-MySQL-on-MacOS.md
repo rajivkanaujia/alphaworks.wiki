@@ -10,7 +10,7 @@ Find the process using MySQL
     $ ps -ax | grep mysql
 ```
 
-Stop / Kill them 
+Stop / Kill them
 ```
     $ kill <process id>
 ```
@@ -22,7 +22,7 @@ Since brew was used to install the previous installation, use the brew to remove
     $ brew doctor
 ```
 
-Check following directories and remove MySQL remnants 
+Check following directories and remove MySQL remnants
 
 ```
     /usr/local/

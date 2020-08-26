@@ -113,7 +113,7 @@ Run command like
     Error: Could not find or load main class org.apache.tools.ant.launch.Launcher
 ```
 
-Try to use command like one mentioned below to see how the variables resolve. 
+Try to use command like one mentioned below to see how the variables resolve.
 
 ```
     $ echo exec "$JAVACMD"  -classpath "$LOCALCLASSPATH" -Dant.home="$ANT_HOME" -Dant.library.dir="$ANT_LIB"  org.apache.tools.ant.launch.Launcher  -cp "$CLASSPATH"  "-lib" "/usr/local/share/ant"
@@ -125,7 +125,7 @@ You will find some of the variables are not getting resolved. So add them in the
 ```
     export JAVACMD=${JAVA_HOME}/bin/java
     export LOCALCLASSPATH=${ANT_HOME}/libexec/lib/ant-launcher.jar
-    export ANT_LIB=org.apache.tools.ant.launch.Launcher 
+    export ANT_LIB=org.apache.tools.ant.launch.Launcher
 ```
 
 ---
