@@ -1,5 +1,5 @@
 # Background #
-MacOS is shipped with Apache HTTP Server. This wiki provides instructions on how to configure the Apache shipped with MacOS for web development. 
+MacOS is shipped with Apache HTTP Server. This wiki provides instructions on how to configure the Apache shipped with MacOS for web development.
 
 ## Goal ##
 * Get http://localhost working
@@ -12,11 +12,11 @@ MacOS is shipped with Apache HTTP Server. This wiki provides instructions on how
     rajiv
 ```
 
-In the subsequent wikis, I will provide instructions on how to install and use Apache HTTP server that was not shipped with MacOS, including how to use multiple versions of PHP. 
+In the subsequent wikis, I will provide instructions on how to install and use Apache HTTP server that was not shipped with MacOS, including how to use multiple versions of PHP.
 
 # Prerequisite #
-You have successfully configured JAVA_HOME. See [Installing and configuring Java on Mac](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-and-configuring-Java-on-Mac) 
-	
+You have successfully configured JAVA_HOME. See [Installing and configuring Java on Mac](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-and-configuring-Java-on-Mac)
+
 # Configure Apache #
 Get http://localhost working
 
@@ -26,26 +26,23 @@ Check if the Apache webserver is up and running
     $ httpd -v
 ```
 
-	
 Basic commands to operate the webserver
 
 ```
-    $ apachectl /? 
+    $ apachectl /?
 ```
 
 Start the webserver
 
 ```
-    $ sudo apachectl start 
+    $ sudo apachectl start
 ```
 
-Test if apache is working by testing on browser http://localhost. There are some errors I encountered, so I will list them - 
+Test if apache is working by testing on browser http://localhost. There are some errors I encountered, so I will list them -
 
 # Handling errors #
 
 ## Configuration blocking the localhost resolution ##
-
-![apache_001.png](https://bitbucket.org/repo/Lorr5e5/images/2452117136-apache_001.png)
 
 Test the configuration using the command mentioned below. Fix errors. There are documented ways to fix various errors if you do a simple web search. At the end, http://localhost must work.
 
@@ -69,14 +66,80 @@ For the error above following section in the configuration was commented  and we
     # </IfModule>
     #
 ```
-		
-Retest the configuration
+
+Restart apache and test configuration again
 
 ```
-    $ apachectl configtest 
+    $ sudo apachectl restart
+    $ apachectl configtest 
 ```
 
-Restart the apache if no errors are found
+## ServerName missing in httpd.conf resolution ##
+
+```
+    $ apachectl configtest 
+    AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using RK-MacBook-Pro-15.local. Set the 'ServerName' directive globally to suppress this message
+
+```
+
+To fix that problem, you need to edit the httpd.conf file. You can use nano to edit the file. First create a backup using
+
+```
+    sudo cp /etc/apache2/httpd.conf /etc/apache2/httpd.conf.bak
+```
+
+Since I started using Visual Studio Code, which now supports sudo, I will open the file in Visual Studio Code by using the command
+
+```
+    open -a /Applications/Visual\ Studio\ Code.app/ /etc/apache2/httpd.conf
+```
+
+Search for the word ServerName and you will find something like
+
+```
+    #
+    # ServerName gives the name and port that the server uses to identify itself.
+    # This can often be determined automatically, but we recommend you specify
+    # it explicitly to prevent problems during startup.
+    #
+    # If your host doesn't have a registered DNS name, enter its IP address here.
+    #
+    #ServerName www.example.com:80
+```
+
+Add the following line to the file.
+
+```
+    #
+    # ServerName gives the name and port that the server uses to identify itself.
+    # This can often be determined automatically, but we recommend you specify
+    # it explicitly to prevent problems during startup.
+    #
+    # If your host doesn't have a registered DNS name, enter its IP address here.
+    #
+    #ServerName www.example.com:80
+    ServerName localhost
+```
+
+Save the file using sudo once you get the challange
+
+![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/apache_001.png )
+
+Restart apache and test configuration again
+
+```
+    $ sudo apachectl restart
+    $ apachectl configtest 
+```
+
+## Retest the configuration and ensure there are no more errors
+
+```
+    $ apachectl configtest
+    Syntax OK
+```
+
+Restart the apache if no errors are found (as a caution)
 
 ```
     $ sudo apachectl restart
@@ -84,40 +147,38 @@ Restart the apache if no errors are found
 
 Check http://localhost and ensure you get a successful message
 
-![apache_002.png](https://bitbucket.org/repo/Lorr5e5/images/1481898401-apache_002.png)
+![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/apache_002.png)
 
 # Creating and testing "Sites" under User Root #
- 
+
 Create a directory under User Root called Sites where all web development artifacts will be deployed. This step will create a User Root and Sites under it.
 
 ## Create  Document Root ##
 Goal is to create a folder `/Users/<login name>/Sites`
 If the login name is "rajiv" then the folder will be `/Users/rajiv/Sites`
-Note that System Root is at `/Library/WebServer/Documents/` 
-		
+Note that System Root is at `/Library/WebServer/Documents/`
+
 Create a folder "Sites" under ~/ (or user root). Alternatively, use Mac's Finder to create the folder `/Users/rajiv/Sites`
 
 ```
     $ cd ~/
     $ mkdir Sites
 ```
-			
-	
+
 ## Creating username.conf ##
 Go to `/etc/apache2/users` and create the file
-
 
 ```
     $ cd /etc/apache2/users/
     $ sudo nano username.conf
 ```
-		
-Edit the file to add following lines - 
+
+Edit the file to add following lines and save the file. If the file did not exist, it will be created in the process.
 
 ```
     $ sudo nano username.conf
 ```
-		
+
 ```
     <Directory "/Users/rajiv/Sites">
         AllowOverride All
@@ -150,7 +211,6 @@ Create backups of httpd.conf and uncomment following lines using steps mentioned
     -rw-r--r--  1 root  wheel    20K Oct  4 18:34 httpd.conf.backup
 ```
 
-			
 Edit the httpd.conf Note in nano, you can use ^w for find opt-w to find again
 
 ```
@@ -164,58 +224,58 @@ Out-of the-box, the lines below should already be uncommented. If they are not, 
     LoadModule authz_host_module libexec/apache2/mod_authz_host.so
 ```
 
-			
-Uncomment following lines  
+Uncomment following lines
 
 ```
     LoadModule userdir_module libexec/apache2/mod_userdir.so
-    LoadModule php5_module libexec/apache2/libphp5.so
+    LoadModule php7_module libexec/apache2/libphp7.so
     Include /private/etc/apache2/extra/httpd-userdir.conf
 ```
 
 Create backups of httpd-userdir.conf and uncomment following lines using steps mentioned below:
 
 ```
-    $ cd /etc/apache2/extra 
+    $ cd /etc/apache2/extra
     $ sudo cp httpd-userdir.conf httpd-userdir.conf.backup
     $ sudo nano httpd-userdir.conf
 ```
 
 Uncomment following and save the file
-			
+
 
 ```
     Include /private/etc/apache2/users/*.conf
 ```
-	
+
 ## RESTART Apache ##
 
 ```
-    $ sudo apachectl restart 
+    $ sudo apachectl restart
 ```
-	
+
 ## TEST using inprivate mode browsing ##
 Assuming your login user name as rajiv
-Visit http://localhost/~rajiv/ 
+Visit http://localhost/~rajiv/
 
-You should see 
+You should see
 
-![apache_003.png](https://bitbucket.org/repo/Lorr5e5/images/194829578-apache_003.png)
+![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/apache_003.png )
+
 
 ## TEST if PHP is working via browser ##
-Create a file name it “phpinfo.php” and save it in your document root `~/Sites/phpinfo.php` with the contents below, then view it in a browser.  	
+Create a file name it “phpinfo.php” and save it in your document root `~/Sites/phpinfo.php` with the contents below, then view it in a browser.
 
 ```
     <?php phpinfo(); ?>
 ```
-		
+
 Use terminal to verify the version too
 
 ```
     $ php -version
-    PHP 5.5.36 (cli) (built: May 29 2016 01:07:06) 
-    Copyright (c) 1997-2015 The PHP Group
-    Zend Engine v2.5.0, Copyright (c) 1998-2015 Zend Technologies
+    PHP 7.3.11 (cli) (built: Jun  5 2020 23:50:40) ( NTS )
+    Copyright (c) 1997-2018 The PHP Group
+    Zend Engine v3.3.11, Copyright (c) 1998-2018 Zend Technologies
 ```
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
