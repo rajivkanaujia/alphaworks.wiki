@@ -4,8 +4,8 @@ Note: You will have to use "Terminal" program for executing some of the commands
 
 ---
 
-# Bluetooth
-## Remove auto-connecting to a blue tooth audio device
+# Bluetooth #
+## Remove auto-connecting to a blue tooth audio device ##
 
 ```
 $ sudo defaults write /Library/Preferences/com.apple.Bluetooth.plist DontPageAudioDevices 1
@@ -62,7 +62,7 @@ $ open -a Brackets filename
 ```
 ---
 
-# Remove duplicate lines from files preserving their order 
+# Remove duplicate lines from files preserving their order #
 
 I use this a lot for cleaning up my `.bash_history`
 
@@ -72,7 +72,7 @@ $ awk '!visited[]++' current_file > deduplicated_current_file`
 $ cp deduplicated_current_file current_file
 ```
 
-# Remove duplicate lines from files WITHOUT preserving their order 
+# Remove duplicate lines from files WITHOUT preserving their order #
 
 I rarely use this for cleaning up my `.bash_history` as I would like to keep the sort order.
 
@@ -81,6 +81,13 @@ $ cp current_file current_file_backup
 $ nl current_file | sort -k 2  -k 1,1nr| uniq -f 1 | sort -n | cut -f 2 > deduplicated_sorted_current_file
 $ cp deduplicated_sorted_current_file current_file
 ```
+
+# Reset Launchpad Apps Order #
+Reset the Launchpad apps order to their default order
+```
+$ defaults write com.apple.dock ResetLaunchPad -bool true; killall Dock
+```
+
 ---
 
 Note: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
