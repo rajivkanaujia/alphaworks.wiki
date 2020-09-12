@@ -9,6 +9,7 @@ $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/
 
 Running the above command for the first time will result in creating various directories.
 ```
+Password:
 ==> This script will install:
 /usr/local/bin/brew
 /usr/local/share/doc/homebrew
@@ -49,7 +50,6 @@ Running the above command for the first time will result in creating various dir
 ==> The Xcode Command Line Tools will be installed.
 
 Press RETURN to continue or any other key to abort
-
 ```
 
 # Manage Dependencies during uninstalls #

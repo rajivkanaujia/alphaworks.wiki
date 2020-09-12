@@ -5,9 +5,9 @@ The debugger will be used for debugging PHP code
 
 ```
     $ php --version
-    PHP 7.1.23 (cli) (built: Nov  7 2018 18:20:35) ( NTS )
+    PHP 7.3.11 (cli) (built: Jun  5 2020 23:50:40) ( NTS )
     Copyright (c) 1997-2018 The PHP Group
-    Zend Engine v3.1.0, Copyright (c) 1998-2018 Zend Technologies
+    Zend Engine v3.3.11, Copyright (c) 1998-2018 Zend Technologies
 ```
 
 ## Find the location of php.ini file in use ##
@@ -23,7 +23,7 @@ Check if Xdebug already exists in the php extension directory / folder
 
 ```
     $ ls /usr/lib/php/extensions/
-    no-debug-non-zts-20160303
+    no-debug-non-zts-20180731
 
 ```
 
@@ -35,12 +35,12 @@ Earlier step showed you how to find the location of php.ini by using command `$ 
 
 ```
     $ ls -lh /etc/php*
-    -rw-r--r--  1 root  wheel   4.3K Aug 17  2018 /etc/php-fpm.conf.default
-    -r--r--r--  1 root  wheel    70K Aug 20  2018 /etc/php.ini-previous
-    -r--r--r--  1 root  wheel    70K Aug 17  2018 /etc/php.ini.default
-    -r--r--r--  1 root  wheel    69K Mar 31  2018 /etc/php.ini.default-previous
-    -r--r--r--  1 root  wheel    68K May 29  2016 /etc/php.ini.default-previous~orig
-    -rw-------  1 root  wheel    69K Aug 20  2018 /etc/php.ini.save
+    -rw-r--r--  1 root  wheel   5.2K Jun  6 02:53 /etc/php-fpm.conf.default
+    -r--r--r--  1 root  wheel    70K Jun  6 02:55 /etc/php.ini.default
+
+    /etc/php-fpm.d:
+    total 16
+    -rw-r--r--  1 root  wheel    19K Jun  6 02:53 www.conf.default
 ```
 
 
@@ -53,16 +53,21 @@ Earlier step showed you how to find the location of php.ini by using command `$ 
 
 **Edit php.ini**
 
-
 ```
     $ sudo nano php.ini
 ```
+or use Visual Studio Code
+
+```
+    $ open -a /Applications/Visual\ Studio\ Code.app/ php.ini
+```
+
 
 **At the end of the “Dynamic Extensions” section of the php.ini file, add following**
 
 
 ```
-    zend_extension=/usr/lib/php/extensions/no-debug-non-zts-20160303/xdebug.so
+    zend_extension=/usr/lib/php/extensions/no-debug-non-zts-20180731/xdebug.so
 ```
 
 **At the end of php.ini**, add following
@@ -81,7 +86,7 @@ Earlier step showed you how to find the location of php.ini by using command `$ 
 
 ```
     $ cat php.ini | grep xdebug
-    zend_extension=/usr/lib/php/extensions/no-debug-non-zts-20160303/xdebug.so
+    zend_extension=/usr/lib/php/extensions/no-debug-non-zts-20180731/xdebug.so
     [xdebug]
     xdebug.remote_enable=1
     xdebug.remote_handler=dbgp
@@ -93,11 +98,13 @@ Earlier step showed you how to find the location of php.ini by using command `$ 
 
 ```
     $ php --version
-    PHP 7.1.23 (cli) (built: Nov  7 2018 18:20:35) ( NTS )
+    PHP 7.3.11 (cli) (built: Jun  5 2020 23:50:40) ( NTS )
     Copyright (c) 1997-2018 The PHP Group
-    Zend Engine v3.1.0, Copyright (c) 1998-2018 Zend Technologies
-        with Xdebug v2.5.5, Copyright (c) 2002-2017, by Derick Rethans <-- See this
+    Zend Engine v3.3.11, Copyright (c) 1998-2018 Zend Technologies
+        with Xdebug v2.7.0, Copyright (c) 2002-2019, by Derick Rethans <-- See this
 ```
+
+<br>
 
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
