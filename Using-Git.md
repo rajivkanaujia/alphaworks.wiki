@@ -7,13 +7,16 @@ $ git add .
 $ git commit -m "Images for the wiki"
 ```
 
+Set the upstream
 ```
 $ git push --set-upstream origin rajiv_001
 ```
-or
+
+Push the new feature branch to the remote repo
 ```
-$ git push origin
+$ git push origin rajiv_001
 ```
+
 Create a pull request using the URL in push command
 <br>
 Merge the Pull Request
