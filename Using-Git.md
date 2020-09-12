@@ -8,11 +8,11 @@ $ git commit -m "Images for the wiki"
 ```
 
 ```
-$ git push origin
+$ git push --set-upstream origin rajiv_001
 ```
 or
 ```
-$ git push --set-upstream origin rajiv_001
+$ git push origin
 ```
 Create a pull request using the URL in push command
 <br>
