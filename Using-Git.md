@@ -348,6 +348,15 @@ $ git branch
 
 <br>
 
+# Working with Wiki #
+todo
+```
+$ git checkout -b wiki_001
+$ git switch  wiki_001
+$ git status
+$ git add Using-Git.md
+
+```
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
 
