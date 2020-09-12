@@ -348,6 +348,22 @@ $ git branch
 
 <br>
 
+<<<<<<< Updated upstream
+=======
+# Working with Wiki #
+todo
+```
+$ git checkout -b wiki_001
+$ git switch wiki_001
+$ git checkout wiki_001
+$ git status
+$ git add Using-Git.md
+$ git commit -m "test"
+$ git checkout master
+$ git merge wiki_001
+$ git status
+```
+>>>>>>> Stashed changes
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
 
