@@ -51,7 +51,7 @@ exec ${DIFFMERGE_EXE} --nosplash "$@"
 
     <!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/diffmerge_005.png) -->
 
-    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/diffmerge_005.png" width=50% height=50%>
+    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/diffmerge_005.png" width=70% height=70%>
 
     - Diff Command: `/Users/rajiv/Development/git/alphaworkspvt/scripts/diffmerge.sh` and Arguments: `$LOCAL $REMOTE`
 
@@ -63,14 +63,14 @@ exec ${DIFFMERGE_EXE} --nosplash "$@"
 
     <!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/diffmerge_006.png) -->
 
-    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/diffmerge_006.png" width=50% height=50%>
+    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/diffmerge_006.png" width=70% height=70%>
 
 
     See the diff on the DiffMerge
 
     <!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/diffmerge_007.png) -->
 
-    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/diffmerge_007.png" width=50% height=50%>
+    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/diffmerge_007.png" width=70% height=70%>
 
 
 ---
