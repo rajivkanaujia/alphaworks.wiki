@@ -3,6 +3,7 @@
 ```
 $ git status
 $ git checkout -b rajiv_001
+$ git pull origin rajiv_001
 $ git add .
 $ git commit -m "Images for the wiki"
 ```
@@ -348,22 +349,9 @@ $ git branch
 
 <br>
 
-<<<<<<< HEAD
-=======
-<<<<<<< Updated upstream
-=======
->>>>>>> wiki_001
 # Working with Wiki #
 todo
 ```
-$ git checkout -b wiki_001
-<<<<<<< HEAD
-$ git switch  wiki_001
-$ git status
-$ git add Using-Git.md
-
-```
-=======
 $ git switch wiki_001
 $ git checkout wiki_001
 $ git status
@@ -373,8 +361,7 @@ $ git checkout master
 $ git merge wiki_001
 $ git status
 ```
->>>>>>> Stashed changes
->>>>>>> wiki_001
+
 ---
 **Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
 
