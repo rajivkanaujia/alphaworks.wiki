@@ -45,7 +45,7 @@ exec ${DIFFMERGE_EXE} --nosplash "$@"
 
         <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/diffmerge_004.png" width=70% height=70%>
 
-<b>
+<br>
 
 3. Configure Diff in the Sourcetree properties. Although you will fine "DiffMerge" as one of the Visual Diff Tool or Merge Toll, it does not work unless you configure it as a Custom
 
