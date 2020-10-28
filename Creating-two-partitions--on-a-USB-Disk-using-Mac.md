@@ -53,13 +53,17 @@ $ diskutil list
 **Note**: `disk3` was formatted as NTFS. You can first use Mac Disk Utility to erase the disk, reformat it using right format.
 **Note**: `disk3` currently cannot be partitioned. See the icon being grayed out. At the end of the exercise, you will be able to partition it.
 
-![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png)
+<!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png) -->
+<img src="https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png" width=70% height=70%>
 
-![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_002.00.png)
+
+<!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_002.00.png) -->
+<img src="https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_002.00.png" width=70% height=70%>
 
 If you get prompted to use the drive for Time Machine, select "Decide Later"
 
-![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_003.00.png)
+<!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_003.00.png) -->
+<img src="https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_003.00.png" width=70% height=70%>
 
 ## Step 3 Reformat from NTFS to FAT32
 Using the command like one below, erase the disk
@@ -81,7 +85,10 @@ Finished erase on disk3
 
 ## Step 4 Partition the USB Drive (disk3)
 Now, you will be able to partition the disk using Disk Utility.
-![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png)
+<!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png) -->
+
+<img src="https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png" width=70% height=70%>
+
 
 ---
 # Note
