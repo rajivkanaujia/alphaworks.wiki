@@ -33,7 +33,7 @@ $ git pull
 ```
 <br>
 # Background #
-Everyone time someone tries to use source control (like github etd), there is unfortunate fear of using git commands to get the work done. Lets try to simplify the situation. 
+Everyone time someone tries to use source control (like github etd), there is unfortunate fear of using git commands to get the work done. Lets try to simplify the situation.
 Also, I don't want to keep commit (change) histroy of certain files. There is easy path forward.
 
 # Objective #
@@ -110,7 +110,6 @@ Now, you can make many changes and keep adding them to private branch and merge 
 ```
 $ git checkout -b rajiv_001
 Switched to a new branch 'rajiv_001'
-
 $ git status
 On branch rajiv_001
 Untracked files:
@@ -171,7 +170,6 @@ to set your account's default identity.
 Omit --global to set the identity only in this repository.
 
 fatal: empty ident name (for <>) not allowed
-
 $ git config --global user.email raj**********.com
 $ git config --global user.name "Rajiv Kanaujia"
 ```
@@ -261,23 +259,19 @@ nothing to commit, working tree clean
 $ git branch
   master
 * rajiv_001
-
 $ git checkout master
 Switched to branch 'master'
 Your branch is behind 'origin/master' by 4 commits, and can be fast-forwarded.
   (use "git pull" to update your local branch)
-
 $ git pull
 Updating ea5534c..c68ebe1
 Fast-forward
  images/apache_001.png    | Bin 0 -> 37518 bytes
-
 $ git status
 On branch master
 Your branch is up to date with 'origin/master'.
 
 nothing to commit, working tree clean
-
 $ git branch
 * master
   rajiv_001

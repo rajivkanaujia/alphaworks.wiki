@@ -7,11 +7,13 @@ I was really apprehensive regarding using Homebrew to manages installations on M
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```
 
+<<<<<<< HEAD
 Running the above command for the first time will result in creating various directories. If you have not accepted the Xcode lic, the message at this step will ask you to do so. `sudo xcodebuild -license`
 
 
 ```
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+=======
 Password:
 ==> This script will install:
 /usr/local/bin/brew
@@ -20,13 +22,18 @@ Password:
 /usr/local/share/zsh/site-functions/_brew
 /usr/local/etc/bash_completion.d/brew
 /usr/local/Homebrew
+<<<<<<< HEAD
 ==> The following new directories will be created:
 /usr/local/bin
+=======
 /usr/local/etc
 /usr/local/include
 /usr/local/lib
 /usr/local/sbin
+<<<<<<< HEAD
 /usr/local/share
+=======
+>>>>>>> wiki_001
 /usr/local/var
 /usr/local/opt
 /usr/local/share/zsh
@@ -37,6 +44,7 @@ Password:
 /usr/local/Caskroom
 /usr/local/Homebrew
 /usr/local/Frameworks
+<<<<<<< HEAD
 
 Press RETURN to continue or any other key to abort
 ==> /usr/bin/sudo /bin/mkdir -p /usr/local/bin /usr/local/etc /usr/local/include /usr/local/lib /usr/local/sbin /usr/local/share /usr/local/var /usr/local/opt /usr/local/share/zsh /usr/local/share/zsh/site-functions /usr/local/var/homebrew /usr/local/var/homebrew/linked /usr/local/Cellar /usr/local/Caskroom /usr/local/Homebrew /usr/local/Frameworks
@@ -296,6 +304,12 @@ No analytics data has been sent yet (or will be during this `install` run).
 ```
 
 
+=======
+==> The Xcode Command Line Tools will be installed.
+
+Press RETURN to continue or any other key to abort
+```
+>>>>>>> wiki_001
 
 # Manage Dependencies during uninstalls #
 * I use rmtree that uninstalls dependencies.
