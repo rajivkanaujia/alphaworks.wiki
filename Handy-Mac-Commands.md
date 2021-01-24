@@ -68,7 +68,7 @@ I use this a lot for cleaning up my `.bash_history`
 
 ```
 $ cp current_file current_file_backup
-$ awk '!visited[$0]++' current_file > deduplicated_current_file`
+$ awk '!visited[$0]++' current_file > deduplicated_current_file
 $ cp deduplicated_current_file current_file
 ```
 
