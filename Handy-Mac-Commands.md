@@ -88,7 +88,7 @@ Reset the Launchpad apps order to their default order
 $ defaults write com.apple.dock ResetLaunchPad -bool true; killall Dock
 ```
 
-# Rename files based on create date #
+# Rename files based on File Create Date (not same as date the photo was taken)#
 Following commands can be used to rename file by adding a number in front of it. Remove 'echo' when you really want to execute this command
 ```
 $ n=1; for f in *; do echo mv "$f" "$((n++))_$f"; done
@@ -97,9 +97,27 @@ Following commands can be used to rename file by using its create date. Remove '
 ```
 $ for f in *.*; do echo mv "$f" "$(stat -f '%Sm' -t '%Y-%m-%d %H.%M.%S' "$f").${f##*.}"; done
 ```
-Used for image files as we take a lot pf photos via cellphone, rollowing commands can be used to rename file by using its create date and adds a "counter" number. Remove 'echo' when you really want to execute this command. Run this twice so that counter becomes ordered. 
+Adds a "counter" number. Remove 'echo' when you really want to execute this command. Run this twice so that counter becomes ordered. 
 ```
 n=1; for f in *.*; do echo mv "$f" "$(stat -f '%Sm' -t '%Y-%m-%d %H.%M.%S' "$f") ("$((n++))").${f##*.}"; done
+```
+
+# Rename files using DateTimeOriginal meta-data via exiftool #
+A good use of this is for Images and Videos where you want to use the EXIF metadata. Install the tool - 
+```
+brew install exiftool
+```
+Following commands can be used to rename file by adding a number in front of it. Remove 'echo' when you really want to execute this command
+```
+$ n=1; for f in *; do echo mv "$f" "$((n++))_$f"; done
+```
+Following commands can be used to rename file by using its create date. Remove 'echo' when you really want to execute this command
+```
+$ for f in *.*; do echo mv "$f" "$(exiftool -DateTimeOriginal -d "%Y-%m-%d %H.%M.%S"  "$f" | awk '{print $4, $5}').${f##*.}"; done
+```
+Used for image files as we take a lot pf photos via cellphone, rollowing commands can be used to rename file by using its create date and adds a "counter" number. Remove 'echo' when you really want to execute this command. Run this twice so that counter becomes ordered. 
+```
+n=1; for f in *.*; do echo mv "$f" "$(exiftool -DateTimeOriginal -d "%Y-%m-%d %H.%M.%S"  "$f" | awk '{print $4, $5}') ("$((n++))").${f##*.}"; done
 ```
 
 ---
