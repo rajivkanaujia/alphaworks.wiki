@@ -39,6 +39,15 @@ Although you can use brew to upgrade to latest version of bash, I plan to stick 
 - `$echo /usr/local/bin/bash >> /etc/shells` --> update the shells
 - `$chsh -s /usr/local/bin/bash` --> change to the one installed by brew
 
+Apple Silicon (M1/M2/M3/M4 Mac): The path is usually /opt/homebrew/bin/bash
+- `$which -a bash` --> Installed and available bash
+- `$echo '/opt/homebrew/bin/bash' | sudo tee -a /etc/shells` --> shell
+- `$chsh -s /opt/homebrew/bin/bash` --> Change to use bash
+- `$nano ~/.bash_profile` --> Create if you don't have a bash profile
+- `$export PATH="/opt/homebrew/bin:$PATH"` --> Change path
+- `$echo $BASH_VERSION` --> Check version
+
+
 ## How to change to bash via UI (Global Setting) ##
 - Go to System Preferences --> Users & Groups
 - Hold down the control (ctrl) key and click the User Name to open Advanced Options, and click it.
