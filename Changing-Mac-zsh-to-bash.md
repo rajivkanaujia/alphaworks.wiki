@@ -32,6 +32,7 @@ Copyright (C) 2007 Free Software Foundation, Inc.
 Although you can use brew to upgrade to latest version of bash, I plan to stick to the one that came with Mac.
 
 - `$brew install bash`  --> Install bash
+- `$which -a bash`  --> You may have to change path to fix the newly installed bash instead of default Apple shipped bash
 - `$ls -l /usr/local/bin/bash` --> location of the installation
 - `$cat /etc/shells` --> Find out if the new location is in the shells
 - `$sudo -i` --> get sudo access
