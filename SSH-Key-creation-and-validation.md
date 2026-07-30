@@ -81,7 +81,7 @@ Start the ssh-agent in the background
 * `eval "$(ssh-agent -s)"`
 * Add your SSH key to the ssh-agent:
 ```
-[rajiv]$ ssh-add ~/.ssh/id_rsa
+$ ssh-add ~/.ssh/id_rsa
 Enter passphrase for /Users/rajiv/.ssh/id_rsa: 
 Identity added: /Users/rajiv/.ssh/id_rsa (/Users/rajiv/.ssh/id_rsa)
 ```
