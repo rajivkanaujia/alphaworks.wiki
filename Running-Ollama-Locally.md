@@ -1,0 +1,722 @@
+> **Last content update:** 2026-09-02 (adapted from the August 2026 setup notes; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Running-Ollama-Locally/_history)).
+>
+> **Mac platform:** This guide documents an Apple Silicon (`arm64`) Mac. Screenshots and version output reflect the original setup.
+
+# Running Ollama Locally
+
+Follow these four sections in order to install Ollama and Open WebUI, add Internet search, organize Docker, and compare local models.
+
+1. [Install Ollama and Open WebUI](#1-install-ollama-and-open-webui)
+2. [Enable Internet Search](#2-enable-internet-search)
+3. [Organize Docker](#3-organize-docker)
+4. [Use Multiple Models](#4-use-multiple-models)
+
+## 1. Install Ollama and Open WebUI
+
+### What this guide builds
+
+Ollama runs models directly on the Mac. Open WebUI provides a browser interface in Docker. Section 2 adds SearXNG for Internet search, section 3 moves the Docker configuration into a Git-managed folder, and section 4 enables model comparisons.
+
+| Component | Purpose | Local address |
+| --- | --- | --- |
+| Ollama | Run downloaded models on the Mac | `http://localhost:11434` |
+| Open WebUI | Chat with the models in a browser | `http://localhost:3000` |
+| SearXNG, added in section 2 | Retrieve Internet search results | `http://localhost:8080` |
+
+### Prerequisites
+
+Use Terminal or iTerm on an Apple Silicon Mac with [Homebrew installed](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Homebrew). Allow disk space for model downloads. Larger models require more memory; download sizes below are examples from the original notes, not memory requirements.
+
+### 1. Install and start Ollama
+
+```bash
+brew install ollama
+brew services start ollama
+ollama --version
+```
+
+Alternatively, run `ollama serve` in a dedicated terminal if you prefer a foreground server. Choose one method; do not start a second server while the service is running. Ollama may create a key pair under `~/.ollama/` on its first start.
+
+Check the server:
+
+```bash
+curl -fsS http://localhost:11434
+```
+
+Expected response: `Ollama is running`.
+
+### 2. Download and try a model
+
+In another terminal:
+
+```bash
+ollama run llama3.2
+```
+
+The first run downloads the model. Enter a question at the prompt and use `/bye` to leave the chat. Add Mistral and check the installed models:
+
+```bash
+ollama pull mistral
+ollama list
+curl -fsS http://localhost:11434/api/tags
+```
+
+The original downloads were approximately 2.0 GB for `llama3.2` and 4.4 GB for `mistral`.
+
+### 3. Install and initialize Docker Desktop
+
+```bash
+brew install --cask docker-desktop
+open -a Docker
+```
+
+Complete Docker Desktop's first-run setup. The original installation used the recommended settings. Wait until the Docker engine is running.
+
+![Docker Desktop initial setup](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_01.png)
+
+Verify Docker:
+
+```bash
+docker --version
+docker compose version
+docker run --rm hello-world
+```
+
+Look for `Hello from Docker!` in the output.
+
+### 4. Start Open WebUI
+
+This setup keeps Ollama on the Mac and runs only the interface in Docker:
+
+```bash
+docker run -d \
+  -p 3000:8080 \
+  --add-host=host.docker.internal:host-gateway \
+  -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
+  -v open-webui:/app/backend/data \
+  --name open-webui \
+  --restart always \
+  ghcr.io/open-webui/open-webui:main
+```
+
+The `open-webui` named volume stores chats and settings. The `main` image tag follows the project's published image and can change over time. The port mapping makes the interface available on the Mac's network interfaces; use `127.0.0.1:3000:8080` instead if only local browser access is intended.
+
+```bash
+docker ps --filter name=open-webui
+docker logs --tail 50 open-webui
+```
+
+![Docker Desktop showing Open WebUI](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_02.png)
+
+Open [Open WebUI](http://localhost:3000), complete the initial account setup, and choose an installed model such as `llama3.2` or `mistral`.
+
+![Open WebUI with a local model selected](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_03.png)
+
+If the model list is empty, confirm that Ollama is running and test the connection from the container:
+
+```bash
+docker exec open-webui curl -fsS http://host.docker.internal:11434/api/tags
+```
+
+In the Open WebUI administrator settings, check the Ollama connection URL: `http://host.docker.internal:11434`. Inside the container, `localhost` refers to the container itself. See the [Ollama networking FAQ](https://docs.ollama.com/faq) if the host service cannot be reached.
+
+### 5. Select a default model
+
+Open **Admin Panel → Settings → Models**. Find the model and open its management/action menu. In the interface shown below, **Set as Selected Model** selects it. Menu labels may differ between releases.
+
+![Open WebUI menu with Admin Panel](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_06.png)
+
+![Open WebUI model management](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_07.png)
+
+### Optional: use Ollama with Continue in VS Code
+
+The source setup also used Continue for coding: a smaller autocomplete model and a larger chat/edit model.
+
+```bash
+ollama pull qwen2.5-coder:1.5b
+ollama pull qwen3-coder:30b
+ollama pull llama3.1:8b
+ollama pull nomic-embed-text
+```
+
+The original Qwen downloads were approximately 986 MB and 18 GB respectively. Only download the models you intend to use; the larger model needs substantially more resources.
+
+Install the Continue extension in VS Code and open its local YAML configuration. Merge the relevant entries into your configuration:
+
+```yaml
+name: Main Config
+version: 1.0.0
+schema: v1
+models:
+  - name: Qwen3 30B Chat
+    provider: ollama
+    model: qwen3-coder:30b
+    roles:
+      - chat
+      - edit
+      - apply
+  - name: Qwen2.5-Coder 1.5B
+    provider: ollama
+    model: qwen2.5-coder:1.5b
+    roles:
+      - autocomplete
+  - name: Llama 3.1 8B
+    provider: ollama
+    model: llama3.1:8b
+    roles:
+      - chat
+  - name: Nomic Embed
+    provider: ollama
+    model: nomic-embed-text:latest
+    roles:
+      - embed
+```
+
+Save the configuration, then choose a chat model in Continue. Role configuration is documented in the [Continue Ollama guide](https://docs.continue.dev/guides/ollama-guide).
+
+![Continue configuration in VS Code](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_04.png)
+
+![Continue model selector](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_05.png)
+
+### Checkpoint
+
+Before section 2, confirm that `ollama list` shows your models, Docker Desktop is running, and a model responds in Open WebUI at `http://localhost:3000`.
+
+## 2. Enable Internet Search
+
+### Goal and prerequisites
+
+Add SearXNG to the working Ollama and Open WebUI installation from section 1. The model remains local; search queries and page retrieval use the Internet. This SearXNG setup does not require an OpenAI or Google Search API key.
+
+The source notes recorded `arm64`, macOS 26.5.2, Ollama 0.32.9, Docker 29.7.2, and Docker Compose v5.3.1. These are historical observations, not required versions.
+
+```bash
+uname -m
+sw_vers
+ollama --version
+ollama list
+docker --version
+docker compose version
+curl -fsS http://localhost:11434/api/tags
+```
+
+If Ollama is stopped, start it using the method chosen in section 1. If you use `jq` to format JSON, install it with `brew install jq`.
+
+### 1. Create the SearXNG folder
+
+```bash
+mkdir -p ~/AI/searxng
+cd ~/AI/searxng
+curl -fsSL -o docker-compose.yml \
+  https://raw.githubusercontent.com/searxng/searxng/master/container/docker-compose.yml
+curl -fsSL -o .env.example \
+  https://raw.githubusercontent.com/searxng/searxng/master/container/.env.example
+cp .env.example .env
+nano .env
+```
+
+This uses the [SearXNG container configuration](https://github.com/searxng/searxng/blob/master/container/docker-compose.yml). Set this entry in `.env`:
+
+```dotenv
+SEARXNG_HOST=127.0.0.1
+```
+
+Use an IP address, not `localhost`: the original attempt with `SEARXNG_HOST=localhost` failed with `invalid IP address: localhost`. This Compose file uses `SEARXNG_HOST`, not the `SEARXNG_HOSTNAME` setting found in some other guides.
+
+In nano, save with **Ctrl+O**, press **Enter**, then exit with **Ctrl+X**.
+
+### 2. Start and test SearXNG
+
+```bash
+docker compose config
+docker compose up -d
+docker compose ps
+```
+
+Check that `searxng-core` and `searxng-valkey` are up. The original port mapping was `127.0.0.1:8080->8080/tcp`.
+
+![SearXNG containers in Docker Desktop](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_01.png)
+
+Open [SearXNG](http://localhost:8080) and try a search.
+
+![SearXNG search page](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_02.png)
+
+![Example SearXNG search results](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_03.png)
+
+### 3. Enable JSON search results
+
+Open WebUI needs machine-readable results. Missing JSON support can produce a `403 Forbidden` response, as described in the [Open WebUI SearXNG guide](https://docs.openwebui.com/features/chat-conversations/web-search/providers/searxng/).
+
+```bash
+cd ~/AI/searxng
+docker compose down
+mkdir -p core-config
+nano core-config/settings.yml
+```
+
+If `settings.yml` already contains custom settings, retain them and merge the following keys. For a new setup, use:
+
+```yaml
+use_default_settings: true
+general:
+  debug: false
+  instance_name: "SearXNG"
+search:
+  safe_search: 0
+  formats:
+    - html
+    - json
+server:
+  secret_key: "CHANGE_THIS_SECRET_KEY"
+  bind_address: "0.0.0.0"
+  image_proxy: true
+```
+
+Generate a value locally and replace `CHANGE_THIS_SECRET_KEY` before starting the service:
+
+```bash
+openssl rand -hex 32
+```
+
+Keep the resulting secret in your local settings file. Section 3 explains how to exclude it from Git. Here `bind_address` applies inside the container; the Compose host port remains bound to `127.0.0.1`.
+
+The folder should now contain:
+
+```text
+~/AI/searxng/
+├── docker-compose.yml
+├── .env
+├── .env.example
+└── core-config/
+    └── settings.yml
+```
+
+![SearXNG configuration folder](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_04.png)
+
+Restart and check:
+
+```bash
+docker compose up -d
+docker compose ps
+docker compose logs --tail 50 core
+curl -fsS "http://localhost:8080/search?q=Apple&format=json"
+```
+
+The response should be JSON with a `query` field and a `results` array. Resolve configuration errors here before connecting Open WebUI.
+
+### 4. Test from the Open WebUI container
+
+If needed, start the existing container, then test the exact route Open WebUI will use:
+
+```bash
+docker start open-webui
+docker exec open-webui curl -fsS \
+  "http://host.docker.internal:8080/search?q=Apple&format=json"
+```
+
+The source setup returned JSON successfully through this address. If the host test succeeds but the container test fails, check Docker Desktop's host networking and service reachability before changing the WebUI settings.
+
+### 5. Configure Web Search in Open WebUI
+
+Open **Admin Panel → Settings → Web Search**, enable search, and choose **SearXNG**. Use the following query URL; keep `<query>` literally as the placeholder:
+
+```text
+http://host.docker.internal:8080/search?q=<query>
+```
+
+The settings used in the source notes were:
+
+| Setting | Value |
+| --- | --- |
+| Web Search | On |
+| Web Search Confirmation | Off |
+| Web Search Engine | SearXNG |
+| SearXNG search language | `all` |
+| Search Result Count | `5` |
+| Concurrent Requests | `2` |
+| Fetch URL Content Length Limit | No limit |
+| Domain Filter List | Empty |
+| Bypass Embedding and Retrieval | Off |
+| Bypass Web Loader | Off |
+| Trust Proxy Environment | On |
+| Web Loader Engine | Default |
+| Timeout | Default / blank |
+| Verify SSL Certificate | On |
+| Loader Concurrent Requests | `10` |
+| YouTube Language | `en` |
+| YouTube Proxy URL | Empty |
+
+Save the settings. The screenshots capture the original interface; use the values above where an earlier screenshot differs.
+
+![Open WebUI web search settings](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_05.png)
+
+![Open WebUI web loader settings](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_06.png)
+
+### 6. Enable search for the model and chat
+
+In **Admin Panel → Settings → Models**, edit `llama3.2`:
+
+- Enable **Web Search** under capabilities or default features, or enable it in the chat.
+- In the source setup, **Function Calling** was set to **Native**.
+- The source used a context length (`num_ctx`) of `8192` as a starting point. Increasing it uses more memory; `16384` was an optional next step.
+
+Save and start a new chat. A small context window or weak tool calling can lead to raw tool-call JSON or failure to search. Check the model settings and available memory if that occurs; model behavior varies.
+
+### 7. Verify the complete workflow
+
+Ask, for example:
+
+> Search the web for recent Ollama release news. Use web search first, summarize the results, and include the source URLs.
+
+Confirm that the interface shows a search/tool action and clickable sources. Open the cited pages to check that they support the answer. The screenshot below is a historical example of the interface, not a verification of the generated claims.
+
+![Example answer showing web search sources](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_07.png)
+
+```text
+Question → Open WebUI → SearXNG → Internet search
+                 ↓        ↓
+          Retrieved page content
+                 ↓
+          Ollama → Answer in Open WebUI
+```
+
+### Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| `invalid IP address: localhost` | Set `SEARXNG_HOST=127.0.0.1` in `.env`. |
+| JSON search returns `403 Forbidden` | Enable `json` under `search.formats`, then restart SearXNG. |
+| Browser search works, container search fails | Test `host.docker.internal:8080` from `open-webui`. |
+| Search returns results but page fetching fails | Check web loader settings, timeouts, and access to the target pages. |
+| Model answers without searching | Enable Web Search in the model/chat and check tool-calling settings. |
+| Model outputs raw tool JSON | Check context length and model tool support; try a suitable alternative model. |
+
+## 3. Organize Docker
+
+### Goal
+
+Move the working SearXNG setup from `~/AI/searxng` into a Git-managed Docker folder, and replace the standalone Open WebUI container command with Docker Compose. Ollama continues to run directly on the Mac.
+
+The original notes used the private repository `~/Development/git/alphaworkspvt`. Substitute your own repository path throughout if it differs. The local migration instructions below do not require publishing that private repository.
+
+```text
+~/Development/git/alphaworkspvt/docker/
+├── searxng/
+│   ├── docker-compose.yml
+│   ├── .env                 # local, ignored
+│   ├── .env.example
+│   └── core-config/
+│       ├── settings.yml     # local, ignored
+│       └── settings.yml.example
+└── open-webui/
+    ├── compose.yaml
+    ├── .env                 # local, ignored
+    └── .env.example
+```
+
+Copy first and retain the original folder until the new setup works. During this migration, do not use `docker compose down -v` or volume-pruning commands: the existing named volumes contain data that should be preserved.
+
+### 1. Copy the SearXNG configuration
+
+Preview the copy:
+
+```bash
+mkdir -p ~/Development/git/alphaworkspvt/docker/open-webui
+mkdir -p ~/Development/git/alphaworkspvt/docker/searxng
+rsync -av --dry-run ~/AI/searxng/ ~/Development/git/alphaworkspvt/docker/searxng/
+```
+
+Review the preview, then copy:
+
+```bash
+rsync -av ~/AI/searxng/ ~/Development/git/alphaworkspvt/docker/searxng/
+```
+
+The trailing slash on the source copies its contents into the destination.
+
+### 2. Keep secrets and runtime data out of Git
+
+Add these patterns to the repository's `.gitignore`:
+
+```gitignore
+# Local secrets and runtime configuration
+docker/**/.env
+docker/**/core-config/settings.yml
+
+# Local data and backups
+docker/**/data/
+docker/**/backups/
+.DS_Store
+```
+
+Keep `.env.example` files in Git. Create `docker/searxng/core-config/settings.yml.example` from the working configuration, replacing the real `server.secret_key` with `CHANGE_THIS_SECRET_KEY`. Review other values for credentials before staging it. Ignore rules do not remove files that were already tracked.
+
+### 3. Configure Open WebUI for Compose
+
+Create `docker/open-webui/.env.example`:
+
+```dotenv
+OLLAMA_BASE_URL=http://host.docker.internal:11434
+USER_PERMISSIONS_CHAT_MULTIPLE_MODELS=true
+```
+
+Create the local copy:
+
+```bash
+cd ~/Development/git/alphaworkspvt/docker/open-webui
+cp .env.example .env
+```
+
+Create `compose.yaml` in the same directory:
+
+```yaml
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+      USER_PERMISSIONS_CHAT_MULTIPLE_MODELS: ${USER_PERMISSIONS_CHAT_MULTIPLE_MODELS}
+    volumes:
+      - open-webui:/app/backend/data
+volumes:
+  open-webui:
+    external: true
+```
+
+Use the same host-port choice as section 1; for local-only browser access, change the mapping to `127.0.0.1:3000:8080`.
+
+`external: true` reuses the existing `open-webui` volume instead of creating a new project-prefixed volume. Verify it exists and is the volume mounted by your current container before removing that container:
+
+```bash
+docker volume inspect open-webui
+docker inspect open-webui --format '{{json .Mounts}}'
+docker compose config
+```
+
+If your container uses a different volume or a bind mount, adapt the Compose configuration to that existing storage before continuing. This step is what preserves the chat history and settings.
+
+### 4. Switch SearXNG to the new directory
+
+Validate the copied configuration:
+
+```bash
+cd ~/Development/git/alphaworkspvt/docker/searxng
+docker compose config
+```
+
+Check that the configuration bind mount points into the new directory. Keep the existing project name `searxng` and the existing volume names `searxng_core-data` and `searxng_valkey-data`. The upstream file used in section 2 declares `name: searxng`.
+
+Stop from the old folder and start from the new one:
+
+```bash
+cd ~/AI/searxng
+docker compose down
+cd ~/Development/git/alphaworkspvt/docker/searxng
+docker compose up -d
+docker compose ps
+```
+
+### 5. Migrate Open WebUI to Compose
+
+After validating the storage and Compose configuration in step 3:
+
+```bash
+docker stop open-webui
+docker rm open-webui
+cd ~/Development/git/alphaworkspvt/docker/open-webui
+docker compose up -d
+```
+
+The container is replaced; its named data volume is retained. Wait for startup to finish:
+
+```bash
+docker compose ps
+docker compose logs --tail 50 open-webui
+```
+
+### 6. Verify the migrated stack
+
+```bash
+docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Ports}}"
+curl -fsS http://localhost:11434/api/tags
+curl -fsS "http://localhost:8080/search?q=Apple&format=json"
+docker exec open-webui curl -fsS \
+  "http://host.docker.internal:8080/search?q=Apple&format=json"
+```
+
+Open [Open WebUI](http://localhost:3000). Confirm that your existing chats and settings remain, a local model answers, and Internet search still works.
+
+Check which directories Compose is using:
+
+```bash
+docker inspect searxng-core --format '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}'
+docker inspect open-webui --format '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}'
+```
+
+Expected paths for the original setup:
+
+```text
+/Users/rajiv/Development/git/alphaworkspvt/docker/searxng
+/Users/rajiv/Development/git/alphaworkspvt/docker/open-webui
+```
+
+### 7. Review the files for version control
+
+```bash
+cd ~/Development/git/alphaworkspvt
+git status --short
+git check-ignore docker/searxng/.env docker/searxng/core-config/settings.yml docker/open-webui/.env
+```
+
+Stage only the intended configuration and examples after checking for secrets:
+
+```bash
+git add .gitignore \
+  docker/searxng/docker-compose.yml \
+  docker/searxng/.env.example \
+  docker/searxng/core-config/settings.yml.example \
+  docker/open-webui/compose.yaml \
+  docker/open-webui/.env.example
+git diff --cached
+```
+
+Commit when the staged changes contain only the intended files. Configuration examples belong in Git; model files, real secrets, and Docker volumes remain local.
+
+### 8. Archive the old configuration
+
+Only after verification, move the old SearXNG folder aside. Confirm the destination does not already exist:
+
+```bash
+mv ~/AI/searxng ~/AI/searxng-pre-git-migration
+```
+
+This archives just the migrated service rather than moving other contents of `~/AI`. Keep it until you are satisfied the migration is complete.
+
+If the new SearXNG setup fails, stop it from the new directory, restore the old folder name if it was archived, and run `docker compose up -d` from `~/AI/searxng`.
+
+### Everyday commands
+
+Run these from the relevant service directory:
+
+```bash
+docker compose up -d
+docker compose ps
+docker compose logs --tail 50
+docker compose stop
+```
+
+These manage Docker services. Use the Ollama startup method from section 1 separately.
+
+## 4. Use Multiple Models
+
+### Goal and prerequisites
+
+Use the same question with multiple local models in Open WebUI and compare their responses. Complete sections 1–3 first so the Compose configuration, Ollama connection, and Internet search are already working.
+
+Selecting models for comparison sends the prompt to the selected models. It does not combine their weights or guarantee that every installed model will fit in memory at once.
+
+### 1. Add another model
+
+Ensure Ollama is running. If you chose the Homebrew service in section 1:
+
+```bash
+brew services start ollama
+```
+
+Download and try the model used in the source notes:
+
+```bash
+ollama run deepseek-r1:14b
+```
+
+The original download was approximately 9.0 GB. Use `/bye` to leave the terminal chat, then confirm the model appears:
+
+```bash
+ollama list
+```
+
+The source used a private `ollama_start.sh` helper. The standard service command above removes that dependency for readers of this wiki.
+
+### 2. Enable permission to use multiple models
+
+Section 3 already added this setting to `docker/open-webui/.env`:
+
+```dotenv
+USER_PERMISSIONS_CHAT_MULTIPLE_MODELS=true
+```
+
+Ensure `compose.yaml` passes it to the container under the existing `environment` mapping:
+
+```yaml
+environment:
+  OLLAMA_BASE_URL: ${OLLAMA_BASE_URL}
+  USER_PERMISSIONS_CHAT_MULTIPLE_MODELS: ${USER_PERMISSIONS_CHAT_MULTIPLE_MODELS}
+```
+
+Do not create a second `environment` section. Apply any changes from the Open WebUI directory:
+
+```bash
+cd ~/Development/git/alphaworkspvt/docker/open-webui
+docker compose config
+docker compose up -d
+```
+
+Verify the specific setting:
+
+```bash
+docker exec open-webui printenv USER_PERMISSIONS_CHAT_MULTIPLE_MODELS
+```
+
+Expected output: `true`.
+
+Also check the administrator user/group permissions for **Chat → Multiple Models**. Saved permissions may need to be adjusted in the interface; an environment setting alone may not change an existing user's effective permission. See [Open WebUI's multi-model documentation](https://docs.openwebui.com/features/chat-conversations/chat-features/multi-model-chats/).
+
+### 3. Select models for comparison
+
+Open [Open WebUI](http://localhost:3000) and start a new chat:
+
+1. Open the model selector at the top of the chat.
+2. Enable the comparison/multiple-model toggle shown in the screenshot.
+3. Choose another model, for example `llama3.2:latest` alongside `deepseek-r1:14b`.
+4. Confirm checkmarks appear beside the selected models.
+5. Send one prompt and compare the responses.
+
+![Open WebUI model comparison toggle and selected models](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p4_01.png)
+
+In the original interface, the toggle did not provide an obvious visual change until another model was selected. If checkmarks do not appear, reopen the selector, confirm the toggle and permissions, then try selecting the second model again. The exact control may differ by Open WebUI release.
+
+### 4. Compare answers, including Internet search
+
+Start with a simple prompt that does not require search, such as:
+
+> Explain when to use a Python list versus a set, with one short example of each.
+
+Then enable the Web Search feature configured in section 2 and try:
+
+> Search for recent Ollama release notes. Summarize the main changes and provide the source URLs.
+
+Check each model's response and tool activity separately. Internet search depends on the selected model's capabilities and chat settings; a comparison checkbox alone does not enable search.
+
+### Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| New model is missing | Confirm it appears in `ollama list`, then refresh the WebUI model selector and check the Ollama connection. |
+| Only one model can be selected | Check the comparison toggle and administrator/user/group permissions. |
+| Environment change has no effect | Confirm Compose passed the value, then check the saved permissions in the interface. |
+| Responses are slow or a model fails to load | Select fewer or smaller models and inspect `ollama ps` for loaded models. |
+| One model searches but another does not | Check Web Search and tool support for each model separately. |
+
+### Setup complete
+
+The setup now has local models served by Ollama, a browser interface, SearXNG Internet search, Git-managed Docker configuration, and multi-model comparisons.
+
+---
+
+**Note:** If you find these instructions useful, please reference this wiki in your posts or documentation. Contact me if corrections are needed.
