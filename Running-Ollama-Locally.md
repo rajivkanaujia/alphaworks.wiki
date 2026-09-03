@@ -182,6 +182,352 @@ Save the configuration, then choose a chat model in Continue. Role configuration
 
 Before section 2, confirm that `ollama list` shows your models, Docker Desktop is running, and a model responds in Open WebUI at `http://localhost:3000`.
 
+### 1.10 Sample scripts: start, stop, and update Ollama models
+
+Save the following examples as the indicated filenames in your own `scripts` directory. These samples use local addresses and contain no embedded credentials.
+
+The start and stop scripts use **iTerm2** and macOS AppleScript. The start script creates server and model panes in the active iTerm2 window and records their session IDs in `~/.ollama_iterm_panes`. Allow iTerm2 automation if macOS prompts for it. Run the stop script with the same iTerm2 window active.
+
+Use **Bash 4 or newer** for these examples: `ollama_update.sh` uses `mapfile`, which is unavailable in the Bash 3.2 shipped with macOS. Install Homebrew Bash if needed and check that it is first on your `PATH`:
+
+```bash
+brew install bash
+export PATH="$(brew --prefix)/bin:$PATH"
+bash --version
+```
+
+From the directory where you saved the scripts, run the appropriate command:
+
+```bash
+bash ollama_start.sh
+bash ollama_start.sh llama3.1
+bash ollama_update.sh
+bash ollama_stop.sh
+```
+
+The two start commands above are alternatives: the first uses the default model, and the second selects a model explicitly. Start once, update when needed, and stop when finished. The start script records one pair of pane IDs; repeatedly starting it can leave earlier panes untracked.
+
+If you previously enabled the Homebrew Ollama service, stop that service before using these scripts to manage the server lifecycle:
+
+```bash
+brew services stop ollama
+```
+
+`ollama_update.sh` pulls updates for installed **models**; it does not upgrade the Ollama application. The stop script closes the recorded panes and then uses `pkill` for all matching `ollama run` and `ollama serve` processes, including sessions started elsewhere.
+
+#### 1.10.1 `ollama_start.sh`
+
+Start the Ollama server and model session in iTerm2 panes, then check whether the server is reachable.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# Model to load in the Ollama session pane. Override with:
+#   ./ollama_start.sh llama3.1
+#   OLLAMA_MODEL=llama3.1 ./ollama_start.sh
+OLLAMA_MODEL="${1:-${OLLAMA_MODEL:-llama3.2}}"
+OLLAMA_HOST_URL="http://localhost:11434"
+PANE_NAME="Ollama: ${OLLAMA_MODEL}"
+READY_TIMEOUT=30
+STATE_FILE="${HOME}/.ollama_iterm_panes"
+
+if ! command -v ollama >/dev/null 2>&1; then
+    echo "ollama is not installed or not on PATH. Install it from https://ollama.com/download and try again."
+    exit 1
+fi
+
+if ! osascript -e 'application "iTerm2" is running' >/dev/null 2>&1; then
+    echo "iTerm2 does not appear to be available. Launch iTerm2 and try again."
+    exit 1
+fi
+
+# If a server is already running, don't launch a second one in the new pane -
+# just swap the command that gets written into that pane.
+if pgrep -f "ollama serve" >/dev/null 2>&1; then
+    echo "An 'ollama serve' process is already running. The new pane won't start a duplicate."
+    SERVER_CMD="echo 'ollama serve is already running elsewhere'"
+else
+    SERVER_CMD="ollama serve"
+fi
+
+# Target the active iTerm2 window and create two new sub-windows (panes).
+# We still `set name` for readability in the UI, but iTerm2 will rename the
+# title to match each pane's running job once it starts (e.g. "ollama",
+# "llama-server") - so we also capture each pane's unique, stable session ID
+# and hand it to ollama_stop.sh via a state file, since that's the only
+# reliable way to find these panes again later.
+RESULT=$(osascript <<EOF
+tell application "iTerm2"
+    if (count of windows) is 0 then
+        set currentWin to (create window with default profile)
+    else
+        set currentWin to current window
+    end if
+
+    tell currentWin
+        -- 1. Target your original active pane and name it "Main"
+        tell current session
+            set name to "Main"
+
+            -- 2. Split vertically to create the Ollama Server sub-window
+            set serverSession to (split vertically with default profile)
+        end tell
+
+        -- 3. Configure the new Server sub-window
+        tell serverSession
+            set name to "Ollama Server"
+            write text "${SERVER_CMD}"
+        end tell
+
+        -- 4. Split the Server pane horizontally to create the model sub-window underneath it
+        tell serverSession
+            set modelSession to (split horizontally with default profile)
+        end tell
+
+        -- Wait a few seconds for the server to initialize
+        delay 3
+
+        -- 5. Configure the third sub-window for the model
+        tell modelSession
+            set name to "${PANE_NAME}"
+            write text "ollama run ${OLLAMA_MODEL}"
+        end tell
+
+        return (id of serverSession) & "|" & (id of modelSession)
+    end tell
+end tell
+EOF
+)
+
+SERVER_PANE_ID="${RESULT%%|*}"
+MODEL_PANE_ID="${RESULT##*|}"
+
+{
+    echo "SERVER_PANE_ID=${SERVER_PANE_ID}"
+    echo "MODEL_PANE_ID=${MODEL_PANE_ID}"
+} > "$STATE_FILE"
+
+echo "Recorded pane IDs in ${STATE_FILE}: server=${SERVER_PANE_ID} model=${MODEL_PANE_ID}"
+
+# Post-hoc confirmation that the server actually came up. This runs after the
+# panes are already created, so it's a validation check, not a gate on the
+# model start (that's still handled by the AppleScript's own `delay 3`).
+echo "Confirming Ollama server is reachable at ${OLLAMA_HOST_URL} (timeout: ${READY_TIMEOUT}s)..."
+elapsed=0
+until curl -fsS "${OLLAMA_HOST_URL}" >/dev/null 2>&1; do
+    if (( elapsed >= READY_TIMEOUT )); then
+        echo "Warning: Ollama server did not respond within ${READY_TIMEOUT}s. Check the 'Ollama Server' pane for errors."
+        exit 1
+    fi
+    sleep 1
+    elapsed=$((elapsed + 1))
+done
+echo "Ollama server is up. '${OLLAMA_MODEL}' should be running in the '${PANE_NAME}' pane."
+```
+
+#### 1.10.2 `ollama_stop.sh`
+
+Close the recorded iTerm2 sessions, terminate matching Ollama processes, and remove the pane-state file.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+STATE_FILE="${HOME}/.ollama_iterm_panes"
+
+echo "Gracefully exiting Ollama sessions and destroying sub-windows..."
+
+SERVER_PANE_ID=""
+MODEL_PANE_ID=""
+if [[ -f "$STATE_FILE" ]]; then
+    # shellcheck disable=SC1090
+    source "$STATE_FILE"
+fi
+
+if osascript -e 'application "iTerm2" is running' >/dev/null 2>&1; then
+    if [[ -n "$SERVER_PANE_ID" || -n "$MODEL_PANE_ID" ]]; then
+        echo "Closing panes by recorded session ID (server=${SERVER_PANE_ID:-none}, model=${MODEL_PANE_ID:-none})..."
+        # NOTE: `close (every session whose id is "...")` reliably fails in
+        # iTerm2's AppleScript dictionary (-1728) even with a correct,
+        # matching ID - `whose` filtering on the `id` property doesn't work
+        # for sessions the way it does for `name`. Looping and comparing
+        # IDs directly avoids that entirely.
+        osascript <<EOF || echo "Warning: closing by ID failed (see error above). Panes may need to be closed manually."
+tell application "iTerm2"
+    tell current window
+        -- Close one session at a time, in two separate scans. AppleScript's
+        -- "repeat with s in sessions of t" binds by index, not by true
+        -- object reference - collecting multiple sessions into a list and
+        -- closing them afterward invalidates the later indices as soon as
+        -- the first close happens ("Invalid index", -1719). Doing one
+        -- find-and-close pass per ID sidesteps that: each pass starts with
+        -- a fresh, valid index state.
+        repeat with t in tabs
+            repeat with s in sessions of t
+                if (id of s) is "${SERVER_PANE_ID}" then
+                    close s
+                    exit repeat
+                end if
+            end repeat
+        end repeat
+        repeat with t in tabs
+            repeat with s in sessions of t
+                if (id of s) is "${MODEL_PANE_ID}" then
+                    close s
+                    exit repeat
+                end if
+            end repeat
+        end repeat
+    end tell
+end tell
+EOF
+    else
+        echo "No recorded pane IDs found in ${STATE_FILE}. Falling back to a best-effort name match."
+        osascript <<'EOF'
+tell application "iTerm2"
+    tell current window
+        try
+            close (every session whose name contains "Ollama")
+        end try
+        try
+            close (every session whose name contains "llama")
+        end try
+    end tell
+end tell
+EOF
+    fi
+else
+    echo "iTerm2 is not running; skipping pane cleanup."
+fi
+
+# Kill any leftover Ollama processes as a safety net, in case a pane was
+# already closed manually or wasn't matched above.
+# `|| true` keeps `set -e` from aborting when a process isn't running.
+pkill -f "ollama run" 2>/dev/null || true
+pkill -f "ollama serve" 2>/dev/null || true
+
+rm -f "$STATE_FILE"
+
+echo "Ollama panes closed and processes terminated."
+```
+
+#### 1.10.3 `ollama_update.sh`
+
+Choose whether to pull all installed models, confirm updates individually, or cancel. Keep the Ollama server running while updating models.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+if ! command -v ollama >/dev/null 2>&1; then
+    echo "ollama is not installed or not on PATH. Install it from https://ollama.com/download and try again."
+    exit 1
+fi
+
+if ! pgrep -f "ollama serve" >/dev/null 2>&1; then
+    echo "Ollama server does not appear to be running. Start it first, e.g. ./ollama_start.sh"
+    exit 1
+fi
+
+get_model_id() {
+    ollama list | awk -v n="$1" '$1==n {print $2; exit}'
+}
+
+# Ollama's CLI has no separate "check for update" step - the only reliable
+# way to know if a newer version exists is to attempt `ollama pull`, which
+# only re-downloads layers that actually changed (cheap if already current).
+# We compare each model's local ID before/after to tell "updated" apart from
+# "already current".
+update_model() {
+    local model="$1"
+    local before after
+    before="$(get_model_id "$model")"
+
+    if ! ollama pull "$model"; then
+        echo "Failed to check/update '$model'."
+        return 1
+    fi
+
+    after="$(get_model_id "$model")"
+    if [[ "$before" != "$after" ]]; then
+        echo "'$model' updated (${before} -> ${after})."
+    else
+        echo "'$model' is already up to date."
+    fi
+    return 0
+}
+
+echo "Fetching installed models..."
+mapfile -t MODELS < <(ollama list | tail -n +2 | awk '{print $1}')
+
+if [[ ${#MODELS[@]} -eq 0 ]]; then
+    echo "No installed Ollama models found. Nothing to update."
+    exit 0
+fi
+
+echo
+echo "Installed models:"
+ollama list
+echo
+echo "Note: checking for an update means attempting a pull for each model -"
+echo "Ollama doesn't expose a way to check without doing this."
+echo
+
+echo "How would you like to update?"
+echo "  [a] Check/update all models automatically"
+echo "  [o] Go one by one and confirm each"
+echo "  [n] Cancel"
+read -r -p "Choice (a/o/n): " MODE
+
+FAILED=()
+
+case "$MODE" in
+    a|A)
+        for m in "${MODELS[@]}"; do
+            echo
+            echo "Checking '$m'..."
+            update_model "$m" || FAILED+=("$m")
+        done
+        ;;
+    o|O)
+        for m in "${MODELS[@]}"; do
+            echo
+            read -r -p "Check/update '$m'? (y/n/q to quit) " ans
+            case "$ans" in
+                y|Y)
+                    update_model "$m" || FAILED+=("$m")
+                    ;;
+                q|Q)
+                    echo "Stopping."
+                    break
+                    ;;
+                *)
+                    echo "Skipped '$m'."
+                    ;;
+            esac
+        done
+        ;;
+    *)
+        echo "Cancelled. No models were changed."
+        exit 0
+        ;;
+esac
+
+echo
+echo "Installed models after update:"
+ollama list
+
+if [[ ${#FAILED[@]} -gt 0 ]]; then
+    echo
+    echo "Finished with errors for: ${FAILED[*]}"
+    exit 1
+fi
+
+echo
+echo "Done."
+```
+
 ---
 
 ## 2. Enable Internet Search
@@ -617,6 +963,227 @@ docker compose stop
 
 These manage Docker services. Use the Ollama startup method from section 1 separately.
 
+### 3.11 Sample scripts: start, stop, and update SearXNG
+
+The Docker scripts below and in section 3.12 assume you have completed this section's migration. Place the scripts next to the `docker` folder in your own repository:
+
+```text
+your-repo/
+├── scripts/
+│   ├── searxng_start.sh
+│   ├── searxng_stop.sh
+│   ├── searxng_update.sh
+│   ├── webui_start.sh
+│   ├── webui_stop.sh
+│   └── webui_update.sh
+└── docker/
+    ├── searxng/
+    │   ├── docker-compose.yml
+    │   ├── .env
+    │   └── core-config/settings.yml
+    └── open-webui/
+        ├── compose.yaml
+        └── .env
+```
+
+Each script resolves its Compose directory relative to its own location, so no personal repository path needs to be embedded in the code. Keep the real `.env` and SearXNG secret in the ignored local configuration files described in section 3.3.
+
+Start Docker Desktop first. From your `scripts` directory, use the appropriate command when needed:
+
+```bash
+bash searxng_start.sh
+bash searxng_stop.sh
+bash searxng_update.sh
+```
+
+The stop script stops both SearXNG and Valkey without removing their volumes. The update script validates the configuration, pulls the configured image tags, and brings the services up again. It can start a previously stopped service. It does not remove volumes, although upgraded services can write to their stored data.
+
+#### 3.11.1 `searxng_start.sh`
+
+Start SearXNG and Valkey using the repository Compose configuration.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMPOSE_DIR="$(cd "$SCRIPT_DIR/../docker/searxng" && pwd)"
+COMPOSE_FILE="$COMPOSE_DIR/docker-compose.yml"
+
+echo "SCRIPT_DIR: $SCRIPT_DIR"
+echo "COMPOSE_DIR: $COMPOSE_DIR"
+echo "Continuing in 5 seconds..."
+sleep 5
+
+if ! docker info >/dev/null 2>&1; then
+    echo "Docker is not running. Launch Docker Desktop, then run this script again."
+    exit 1
+fi
+
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_FILE" up -d
+echo "SearXNG is available at http://localhost:8080"
+```
+
+#### 3.11.2 `searxng_stop.sh`
+
+Stop the SearXNG Compose services while retaining their containers and stored data.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMPOSE_DIR="$(cd "$SCRIPT_DIR/../docker/searxng" && pwd)"
+COMPOSE_FILE="$COMPOSE_DIR/docker-compose.yml"
+
+echo "SCRIPT_DIR: $SCRIPT_DIR"
+echo "COMPOSE_DIR: $COMPOSE_DIR"
+echo "Continuing in 5 seconds..."
+sleep 5
+
+if ! docker info >/dev/null 2>&1; then
+    echo "Docker is not running. Launch Docker Desktop, then run this script again."
+    exit 1
+fi
+
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_FILE" stop
+echo "SearXNG and Valkey have been stopped."
+```
+
+#### 3.11.3 `searxng_update.sh`
+
+Pull the configured SearXNG and Valkey images, apply them, and display the service status.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMPOSE_DIR="$(cd "$SCRIPT_DIR/../docker/searxng" && pwd)"
+COMPOSE_FILE="$COMPOSE_DIR/docker-compose.yml"
+
+echo "SCRIPT_DIR: $SCRIPT_DIR"
+echo "COMPOSE_DIR: $COMPOSE_DIR"
+echo "Continuing in 5 seconds..."
+sleep 5
+
+if ! docker info >/dev/null 2>&1; then
+    echo "Docker is not running. Launch Docker Desktop, then run this script again."
+    exit 1
+fi
+
+echo "Checking the SearXNG Compose configuration..."
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_FILE" config -q
+
+echo "Downloading the configured SearXNG and Valkey images..."
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_FILE" pull
+
+echo "Applying the update..."
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_FILE" up -d
+
+echo
+echo "SearXNG status:"
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_FILE" ps
+echo
+echo "Update complete. Persistent SearXNG and Valkey volumes were not changed."
+```
+
+### 3.12 Sample scripts: start, stop, and update Open WebUI
+
+Use the same `scripts`/`docker` layout shown in section 3.11. These examples read `docker/open-webui/compose.yaml` and its local configuration. Keep the external `open-webui` data volume configured as described in section 3.4.
+
+With Docker Desktop running, use the appropriate command from your `scripts` directory:
+
+```bash
+bash webui_start.sh
+bash webui_stop.sh
+bash webui_update.sh
+```
+
+These scripts manage Open WebUI only. Start Ollama separately for local model responses, and start SearXNG when Internet search is needed. Updating pulls the configured image tag and recreates the service as needed; it can start a stopped service. The volume is retained, though the application may migrate its contents during an upgrade.
+
+#### 3.12.1 `webui_start.sh`
+
+Start Open WebUI with the Compose configuration created during migration.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMPOSE_DIR="$(cd "$SCRIPT_DIR/../docker/open-webui" && pwd)"
+
+echo "SCRIPT_DIR: $SCRIPT_DIR"
+echo "COMPOSE_DIR: $COMPOSE_DIR"
+echo "Continuing in 5 seconds..."
+sleep 5
+
+if ! docker info >/dev/null 2>&1; then
+    echo "Docker is not running. Launch Docker Desktop, then run this script again."
+    exit 1
+fi
+
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/compose.yaml" up -d
+echo "Open WebUI is available at http://localhost:3000"
+```
+
+#### 3.12.2 `webui_stop.sh`
+
+Stop Open WebUI without deleting its data volume.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMPOSE_DIR="$(cd "$SCRIPT_DIR/../docker/open-webui" && pwd)"
+
+echo "SCRIPT_DIR: $SCRIPT_DIR"
+echo "COMPOSE_DIR: $COMPOSE_DIR"
+echo "Continuing in 5 seconds..."
+sleep 5
+
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/compose.yaml" stop
+echo "Open WebUI has been stopped."
+```
+
+#### 3.12.3 `webui_update.sh`
+
+Validate the Compose configuration, pull the configured image, apply the update, and show status.
+
+```bash
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMPOSE_DIR="$(cd "$SCRIPT_DIR/../docker/open-webui" && pwd)"
+
+echo "SCRIPT_DIR: $SCRIPT_DIR"
+echo "COMPOSE_DIR: $COMPOSE_DIR"
+echo "Continuing in 5 seconds..."
+sleep 5
+
+if ! docker info >/dev/null 2>&1; then
+    echo "Docker is not running. Launch Docker Desktop, then run this script again."
+    exit 1
+fi
+
+echo "Checking the Open WebUI Compose configuration..."
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/compose.yaml" config -q
+
+echo "Downloading the configured Open WebUI image..."
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/compose.yaml" pull
+
+echo "Applying the update..."
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/compose.yaml" up -d
+
+echo
+echo "Open WebUI status:"
+docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/compose.yaml" ps
+echo
+echo "Update complete. Your Open WebUI data volume was not changed."
+```
+
 ---
 
 ## 4. Use Multiple Models
@@ -647,7 +1214,7 @@ The original download was approximately 9.0 GB. Use `/bye` to leave the terminal
 ollama list
 ```
 
-The source used a private `ollama_start.sh` helper. The standard service command above removes that dependency for readers of this wiki.
+For the iTerm2-based startup alternative, use the `ollama_start.sh` sample in [section 1.10](#110-sample-scripts-start-stop-and-update-ollama-models). Choose either the service or the script-based approach described there.
 
 ### 4.3 Enable permission to use multiple models
 
