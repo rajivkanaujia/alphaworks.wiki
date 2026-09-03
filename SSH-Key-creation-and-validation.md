@@ -1,3 +1,7 @@
+> **Last content update:** 2026-07-29 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/SSH-Key-creation-and-validation/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 Keys mentioned here are sample keys and are not used in any development / production environments :-)
 
 ***

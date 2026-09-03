@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Apache-2.4-on-Mac/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Background #
 
 Applicable for MacOS Sierra (version 10.12).

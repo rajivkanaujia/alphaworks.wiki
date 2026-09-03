@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/VLC-Player-config/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Background #
 In my clean Mac reinstall etc., I lose two key VLC  preferences. I like Videos to be playing in separate window so that I can see my videos playlist. I also want the video windows not to resize automatically
 

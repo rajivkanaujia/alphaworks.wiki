@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Setting-up-Docker-on-MacOS-Sierra-10.12.5/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Objective #
 * Setting up a development environment using Docker.
 * For getting the development environment established quickly, use Docker for appropriate platform so that additional configuration is not needed. See https://docs.docker.com/

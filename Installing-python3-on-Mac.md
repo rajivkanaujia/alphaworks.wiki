@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-python3-on-Mac/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Install python3 via Homebrew #
 
 Use this to install Python 3 if your Mac does not come with it. Run following command and check the output

@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Eclipse-for-JavaScript-%28Node.js%29-development/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Note
 * I have moved away from using Eclipse for Node development.
 * The nodeclipse version is very old and that does not work with latest versions of Node if you want to use the debugger (e.g. --debug vs. --inspect etc)

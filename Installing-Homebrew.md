@@ -1,3 +1,7 @@
+> **Last content update:** 2026-07-27 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Homebrew/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Background #
 I was really apprehensive regarding using Homebrew to manages installations on Mac. Eventually, as I used it more and more, I found out that Homebrew is a better way to manage various installations on Mac and I can reinstall (various) software and configure them on Mac multiple times with ease.
 

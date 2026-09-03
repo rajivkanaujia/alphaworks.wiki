@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Apache-for-Web-Development/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Background #
 MacOS is shipped with Apache HTTP Server. This wiki provides instructions on how to configure the Apache shipped with MacOS for web development.
 

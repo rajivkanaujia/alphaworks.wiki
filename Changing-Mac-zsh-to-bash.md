@@ -1,3 +1,7 @@
+> **Last content update:** 2026-07-27 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Changing-Mac-zsh-to-bash/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 
 # Background #
 Mac's default shell in Catalina onwards is set to zsh. Irrespective of the reasons, I want to change my default shell to bash. There are command line options to do so too.

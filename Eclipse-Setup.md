@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Eclipse-Setup/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Background #
 During my continued journey in software development, I had to code in many languages. Some of them are `COBOL` (yes, I started early :-), `C`/`C++` , `.net`, `Java` (and whole eco-systems from `J2EE` to obsolete `Jini` etc), `JavaScript`, `Pascal`/`Object Pascal`, `Basic`/`Visual Basic`, `PHP`, `Python`, `Ruby`, and many that I am forgetting as I type this wiki.
 I have used many editors and IDEs too. I started with `MS-DOS Editor` (edit) and `vi` on `UNIX`, and eventually moved to Visual editors/IDEs. I have used `Atom`, `Brackets`, `Delphi` (for Pascal), `Jbuilder`, `IBM Visual Age`, `IntelliJ`, `PowerBuilder`, `Microsoft Visual Studio`, `Visual J++`, `Visual Studio Code`, `CA Visual Relia`, `Symantec Visual Café`, `NetBeans`, `Notepad`, `Notepad++` and list goes on and on.

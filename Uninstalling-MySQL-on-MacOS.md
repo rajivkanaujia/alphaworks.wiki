@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Uninstalling-MySQL-on-MacOS/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Uninstall MySQL on MacOS #
 
 To reinstall MySQL, please see [Installing MySQL using Homebrew](https://github.com/rajivkanaujia/alphaworks/wiki/Install-MySQL-using-Homebrew)
