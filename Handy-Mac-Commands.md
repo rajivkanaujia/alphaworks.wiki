@@ -2,9 +2,7 @@
 >
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
-```
-Note: You will have to use "Terminal" program for executing some of the commands
-```
+**Note:** You will have to use "Terminal" program for executing some of the commands.
 
 ---
 

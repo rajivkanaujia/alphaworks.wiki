@@ -11,14 +11,12 @@ I was really apprehensive regarding using Homebrew to manages installations on M
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```
 
-<<<<<<< HEAD
 Running the above command for the first time will result in creating various directories. If you have not accepted the Xcode lic, the message at this step will ask you to do so. `sudo xcodebuild -license`
 
 
+**Example installation output (Apple Silicon):**
+
 ```
-$ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-=======
-Password:
 rajiv@Rajiv-MBP ~ % /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ==> Checking for `sudo` access (which may request your password)...
 Password:
@@ -107,13 +105,6 @@ No analytics data has been sent yet (nor will any be during this install run).
 - Further documentation:
     https://docs.brew.sh
 ```
-
-=======
-==> The Xcode Command Line Tools will be installed.
-
-Press RETURN to continue or any other key to abort
-```
->>>>>>> wiki_001
 
 # Manage Dependencies during uninstalls #
 * I use rmtree that uninstalls dependencies.

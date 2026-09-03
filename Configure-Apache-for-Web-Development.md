@@ -8,7 +8,7 @@ MacOS is shipped with Apache HTTP Server. This wiki provides instructions on how
 ## Goal ##
 * Get http://localhost working
 * Create a "Sites" folder on your Mac where you can deploy and test sites build in PHP etc.
-* Get User Root where "Sites" will resolve to. Hence `http://localhost/~<whoami>/` URL will resolve successfully. Do replace <whoami> with actual value.
+* Get User Root where "Sites" will resolve to. Hence `http://localhost/~<whoami>/` URL will resolve successfully. Do replace `<whoami>` with actual value.
 * `$ whoami` on my Mac (Terminal app) resolves into rajiv. So the actual URL on my machine will be http://localhost/~rajiv/
 
 ```

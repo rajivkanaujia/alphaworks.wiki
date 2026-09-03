@@ -23,7 +23,7 @@ See [Enable debugging in PHP via Xdebug](https://github.com/rajivkanaujia/alphaw
 
 If the values are same as mentioned below, you have configured the debugger accurately.
 
-Don't forget to replace the localhost url with your actual URL (http://localhost/~<whoami>/phpinfo.php)
+Don't forget to replace the localhost url with your actual URL (`http://localhost/~<whoami>/phpinfo.php`)
 
 
 ```
