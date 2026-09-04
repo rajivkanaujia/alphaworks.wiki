@@ -80,6 +80,12 @@ brew install --cask docker-desktop
 open -a Docker
 ```
 
+Because macOS requires explicit permission to run containerization frameworks, you must initialize the application manually:
+* Open Spotlight (Cmd + Space), type Docker, and press Enter.
+* Click Open on the macOS security warning.
+* Accept the service agreement terms.
+Select Use recommended settings and enter your macOS user password when prompted to grant privileged access
+
 Complete Docker Desktop's first-run setup. The original installation used the recommended settings. Wait until the Docker engine is running.
 
 <a href="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_01.png"><img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_01.png" alt="Docker Desktop initial setup" width="700"></a>
@@ -556,6 +562,7 @@ ollama list
 docker --version
 docker compose version
 curl -fsS http://localhost:11434/api/tags
+curl -fsS http://localhost:11434/api/tags | jq
 ```
 
 If Ollama is stopped, start it using the method chosen in section 1. If you use `jq` to format JSON, install it with `brew install jq`.
