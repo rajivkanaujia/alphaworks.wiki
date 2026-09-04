@@ -31,7 +31,17 @@ Use Terminal or iTerm on an Apple Silicon Mac with [Homebrew installed](https://
 
 ```bash
 brew install ollama
+```
+
+To start ollama now and restart at login, use following command. Do note that I don't run it as a service.
+
+```bash
 brew services start ollama
+```
+
+Check the version
+
+```bash
 ollama --version
 ```
 
