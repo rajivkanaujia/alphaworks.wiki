@@ -1,3 +1,7 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-PHP-for-Web-Development-using-Eclipse/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Getting Eclipse Ready for Ruby Development #
 Ruby is shipped with MacOS.
 
@@ -19,7 +23,7 @@ See [Enable debugging in PHP via Xdebug](https://github.com/rajivkanaujia/alphaw
 
 If the values are same as mentioned below, you have configured the debugger accurately.
 
-Don't forget to replace the localhost url with your actual URL (http://localhost/~<whoami>/phpinfo.php)
+Don't forget to replace the localhost url with your actual URL (`http://localhost/~<whoami>/phpinfo.php`)
 
 
 ```

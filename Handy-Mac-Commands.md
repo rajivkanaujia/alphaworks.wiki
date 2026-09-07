@@ -1,6 +1,8 @@
-```
-Note: You will have to use "Terminal" program for executing some of the commands
-```
+> **Last content update:** 2023-07-22 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Handy-Mac-Commands/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
+**Note:** You will have to use "Terminal" program for executing some of the commands.
 
 ---
 

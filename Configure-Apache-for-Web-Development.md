@@ -1,10 +1,14 @@
+> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Apache-for-Web-Development/_history)).
+>
+> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
+
 # Background #
 MacOS is shipped with Apache HTTP Server. This wiki provides instructions on how to configure the Apache shipped with MacOS for web development.
 
 ## Goal ##
 * Get http://localhost working
 * Create a "Sites" folder on your Mac where you can deploy and test sites build in PHP etc.
-* Get User Root where "Sites" will resolve to. Hence `http://localhost/~<whoami>/` URL will resolve successfully. Do replace <whoami> with actual value.
+* Get User Root where "Sites" will resolve to. Hence `http://localhost/~<whoami>/` URL will resolve successfully. Do replace `<whoami>` with actual value.
 * `$ whoami` on my Mac (Terminal app) resolves into rajiv. So the actual URL on my machine will be http://localhost/~rajiv/
 
 ```
