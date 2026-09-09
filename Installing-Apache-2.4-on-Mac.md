@@ -1,5 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Apache-2.4-on-Mac/_history)).
->
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
 # Background #
@@ -222,7 +220,7 @@ Uncomment following lines
 
 **TEST** using inprivate mode or inprivate browsing, assuming your login user name as rajiv. Visit `http://localhost/~rajiv/`. You should see
 
-![apache_003.png](https://bitbucket.org/repo/Lorr5e5/images/1370700989-apache_003.png)
+<!-- ![apache_003.png](https://bitbucket.org/repo/Lorr5e5/images/1370700989-apache_003.png) -->
 
 **TEST** if PHP is working via browser. Create a file name it “phpinfo.php” and file it in your document root with the contents below, then view it in a browser.
 

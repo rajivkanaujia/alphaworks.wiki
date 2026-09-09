@@ -1,7 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Hosts-file-to-block-websites/_history)).
->
-> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
-
 # TL/DR #
 Use this [hosts](https://github.com/rajivkanaujia/alphaworks/wiki/hosts.zip) file
 

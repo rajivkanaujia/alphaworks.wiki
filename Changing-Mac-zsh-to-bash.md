@@ -1,8 +1,3 @@
-> **Last content update:** 2026-07-27 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Changing-Mac-zsh-to-bash/_history)).
->
-> **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
-
-
 # Background #
 Mac's default shell in Catalina onwards is set to zsh. Irrespective of the reasons, I want to change my default shell to bash. There are command line options to do so too.
 
@@ -35,6 +30,7 @@ Copyright (C) 2007 Free Software Foundation, Inc.
 
 Although you can use brew to upgrade to latest version of bash, I plan to stick to the one that came with Mac.
 
+**Intel-based Macs** 
 - `$brew install bash`  --> Install bash
 - `$which -a bash`  --> You may have to change path to fix the newly installed bash instead of default Apple shipped bash
 - `$ls -l /usr/local/bin/bash` --> location of the installation
@@ -43,7 +39,7 @@ Although you can use brew to upgrade to latest version of bash, I plan to stick 
 - `$echo /usr/local/bin/bash >> /etc/shells` --> update the shells
 - `$chsh -s /usr/local/bin/bash` --> change to the one installed by brew
 
-Apple Silicon (M1/M2/M3/M4 Mac): The path is usually /opt/homebrew/bin/bash
+**Apple Silicon based Macs** (M1/M2/M3/M4 Mac): The path is usually /opt/homebrew/bin/bash
 - `$which -a bash` --> Installed and available bash
 - `$echo '/opt/homebrew/bin/bash' | sudo tee -a /etc/shells` --> shell
 - `$chsh -s /opt/homebrew/bin/bash` --> Change to use bash
@@ -57,9 +53,9 @@ Apple Silicon (M1/M2/M3/M4 Mac): The path is usually /opt/homebrew/bin/bash
 - Hold down the control (ctrl) key and click the User Name to open Advanced Options, and click it.
 - Select the right "bash"
 
-    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/bash_user_01.png" width=70% height=70%>
+     <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/bash_user_01.png" width=70% height=70%>
 
-    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/bash_user_02.png" width=70% height=70%>
+     <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/bash_user_02.png" width=70% height=70%>
 
      <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/bash_user_03.png" width=70% height=70%>
 

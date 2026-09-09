@@ -1,5 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-NodeJS-on-MacOS/_history)).
->
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
 # Background #
@@ -30,9 +28,7 @@ Other optional items
     $ npm install -g xmlhttprequest
 ```
 
-
 # Script #
-
 
 ```
     #!/bin/bash

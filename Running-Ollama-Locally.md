@@ -1,5 +1,3 @@
-> **Last content update:** 2026-09-02 (adapted from the August 2026 setup notes; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Running-Ollama-Locally/_history)).
->
 > **Mac platform:** This guide documents an Apple Silicon (`arm64`) Mac. Screenshots and version output reflect the original setup.
 
 # Running Ollama Locally
@@ -655,6 +653,8 @@ The folder should now contain:
 └── core-config/
     └── settings.yml
 ```
+
+<br>
 
 <a href="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_04.png"><img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p2_04.png" alt="SearXNG configuration folder" width="300"></a>
 

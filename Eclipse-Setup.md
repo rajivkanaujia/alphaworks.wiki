@@ -1,5 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Eclipse-Setup/_history)).
->
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
 # Background #
@@ -32,7 +30,7 @@ Let's assume that ~/Development/ is the directory where all development will occ
 The steps here results in hard uninstall of Eclipse. All preference etc. are gone.
 ## Step 1: Find Eclipse.app and move it to trash ##
 
-![eclipse_001.png](https://bitbucket.org/repo/Lorr5e5/images/1089350999-eclipse_001.png)
+<!-- ![eclipse_001.png](https://bitbucket.org/repo/Lorr5e5/images/1089350999-eclipse_001.png) -->
 
 Step 2: Delete ".metadata" from your eclipse workspace.
 I have my workspace at  `~/Development/workspace/`
@@ -41,7 +39,6 @@ I will delete everything under `~/Development/workspace/.metadata/`
 ```
     $ rm -rf .metadata/
 ```
-
 
 ## Step 3: Cleanup ##
 Delete Eclipse artifacts from `~/Library/Preferences`, `~/Library/Caches/`,  `~/Library/Application\ Support/`
@@ -87,19 +84,19 @@ To clean / clean restart, find eclipse executable and run it with below mentione
 
 # Launch Eclipse #
 
-![eclipse_002.png](https://bitbucket.org/repo/Lorr5e5/images/143624897-eclipse_002.png)
+<!-- ![eclipse_002.png](https://bitbucket.org/repo/Lorr5e5/images/143624897-eclipse_002.png) -->
 
 # Select a workspace #
 
-![eclipse_003.png](https://bitbucket.org/repo/Lorr5e5/images/4278952976-eclipse_003.png)
+<!-- ![eclipse_003.png](https://bitbucket.org/repo/Lorr5e5/images/4278952976-eclipse_003.png) -->
 
 # Confirm the welcome screen #
 
-![eclipse_004.png](https://bitbucket.org/repo/Lorr5e5/images/1167595882-eclipse_004.png)
+<!-- ![eclipse_004.png](https://bitbucket.org/repo/Lorr5e5/images/1167595882-eclipse_004.png) -->
 
 # Close the welcome screen to see the IDE #
 
-![eclipse_005.png](https://bitbucket.org/repo/Lorr5e5/images/560341024-eclipse_005.png)
+<!-- ![eclipse_005.png](https://bitbucket.org/repo/Lorr5e5/images/560341024-eclipse_005.png) -->
 
 
 # Next Steps #

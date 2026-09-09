@@ -1,5 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/VLC-Player-config/_history)).
->
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
 # Background #
@@ -49,7 +47,8 @@ $ curl -L https://github.com/diegofn/TuneIn-Radio-VLC/archive/master.zip > Tunei
                                  Dload  Upload   Total   Spent    Left  Speed
 100   129  100   129    0     0    586      0 --:--:-- --:--:-- --:--:--   586
 100  210k    0  210k    0     0   342k      0 --:--:-- --:--:-- --:--:-- 1217k
-15:54 $ unzip TuneinRadioVLC.zip
+
+$ unzip TuneinRadioVLC.zip
 Archive:  TuneinRadioVLC.zip
 c3cd86f33b5116511f30341e6a9334063fd2505e
 replace TuneIn-Radio-VLC-master/.gitignore? [y]es, [n]o, [A]ll, [N]one, [r]ename: y
@@ -111,5 +110,4 @@ $ sudo cp -R TuneIn-Radio-VLC-master/playlist/* /Applications/VLC.app/Contents/M
 
 
 ---
-**Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
-
+**Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.w

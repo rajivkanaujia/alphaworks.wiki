@@ -1,5 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-Maven/_history)).
->
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
 # Install Maven via Homebrew #
@@ -10,7 +8,6 @@
     $ brew update
     $ brew install maven
 ```
-
 
 The response will be similar to
 
@@ -47,7 +44,6 @@ Note the location of "Maven home"
     OS name: "mac os x", version: "10.15.4", arch: "x86_64", family: "Mac"
 
 ```
-
 
 ## Configure .bash_profile ##
 

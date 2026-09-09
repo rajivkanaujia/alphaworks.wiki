@@ -1,5 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Apache-for-Web-Development/_history)).
->
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
 # Background #
@@ -127,9 +125,6 @@ Add the following line to the file.
 
 Save the file using sudo once you get the challange
 
-<!--
-![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/apache_001.png )
--->
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/apache_001.png" width=40% height=40%>
 
 
@@ -155,12 +150,7 @@ Restart the apache if no errors are found (as a caution)
 
 Check http://localhost and ensure you get a successful message
 
-<!--
-![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/apache_002.png)
--->
-
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/apache_002.png" width=20% height=20%>
-
 
 # Creating and testing "Sites" under User Root #
 
@@ -271,12 +261,8 @@ Assuming your login user name as rajiv
 Visit http://localhost/~rajiv/
 
 You should see
-<!--
-![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/apache_003.png )
--->
 
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/apache_003.png" width=20% height=20%>
-
 
 
 ## TEST if PHP is working via browser ##

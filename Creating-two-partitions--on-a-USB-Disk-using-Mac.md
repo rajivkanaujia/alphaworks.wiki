@@ -1,5 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Creating-two-partitions--on-a-USB-Disk-using-Mac/_history)).
->
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
 # Creating two partitions  on a USB Disk using Mac
@@ -59,17 +57,13 @@ $ diskutil list
 
 **Note**: `disk3` currently cannot be partitioned. See the icon being grayed out. At the end of the exercise, you will be able to partition it.
 
-<!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png) -->
-<img src="https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png" width=70% height=70%>
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_001.00.png" width=70% height=70%>
 
-
-<!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_002.00.png) -->
-<img src="https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_002.00.png" width=70% height=70%>
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_002.00.png" width=70% height=70%>
 
 If you get prompted to use the drive for Time Machine, select "Decide Later"
 
-<!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_003.00.png) -->
-<img src="https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_003.00.png" width=70% height=70%>
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_003.00.png" width=70% height=70%>
 
 ## Step 3 Reformat from NTFS to FAT32
 Using the command like one below, erase the disk
@@ -91,10 +85,8 @@ Finished erase on disk3
 
 ## Step 4 Partition the USB Drive (disk3)
 Now, you will be able to partition the disk using Disk Utility.
-<!-- ![](https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png) -->
 
-<img src="https://github.com/rajivkanaujia/alphaworks/blob/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png" width=70% height=70%>
-
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/Creating_two_partitions_on%20_USB_Disk_Mac_004.00.png" width=70% height=70%>
 
 ---
 # Note

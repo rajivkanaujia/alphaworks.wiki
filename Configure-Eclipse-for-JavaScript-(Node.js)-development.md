@@ -1,5 +1,3 @@
-> **Last content update:** 2020-12-19 (before this header was added; see [page history](https://github.com/rajivkanaujia/alphaworks/wiki/Configure-Eclipse-for-JavaScript-%28Node.js%29-development/_history)).
->
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
 # Note
@@ -55,7 +53,7 @@ Use npm to install the package
 
 This is a comprehensive package for JavaScript development from Eclipse Marketplace (via Help menu)
 
-![javascript_001.png](https://bitbucket.org/repo/Lorr5e5/images/3023317755-javascript_001.png)
+<!--> ![javascript_001.png](https://bitbucket.org/repo/Lorr5e5/images/3023317755-javascript_001.png) -->
 
 You can start a new project
 You can convert an exiting artifacts to Eclipse Project
