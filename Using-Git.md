@@ -3,7 +3,7 @@
 
 # TLDR #
 
-Use a private branch for every change. Do not commit, push, or merge directly to `master`.
+Use a private branch for every change. For normal GitHub repositories, do not commit, push, or merge directly to `master`; use a Pull Request.
 
 ```
 $ git clone <SSH repository URL>
@@ -23,13 +23,12 @@ Before merging to `master`, bring the latest remote `master` changes into the lo
 
 ```
 $ git fetch origin
-$ git diff --name-only origin/master..HEAD
-$ git log --oneline HEAD..origin/master
+$ git diff --name-only origin/master...HEAD
 $ git merge origin/master
 $ git push
 ```
 
-Create a Pull Request from the fully updated private branch to `master`. Get review and approval, then merge the Pull Request on GitHub.
+Create a Pull Request from the fully updated private branch to `master`. Get review and approval, then merge the Pull Request on GitHub. See **Working with Wiki** below for the GitHub Wiki exception.
 
 After the Pull Request is merged:
 
@@ -40,7 +39,7 @@ $ git pull --ff-only origin master
 
 # Background #
 
-Git keeps a history of changes. A private branch lets you work safely without changing `master`. A Pull Request (PR) is required for every change merged to `master`.
+Git keeps a history of changes. A private branch lets you work safely without changing `master`. A Pull Request (PR) is required for every change merged to `master` in a normal GitHub repository.
 
 # Objective #
 
@@ -49,7 +48,7 @@ Git keeps a history of changes. A private branch lets you work safely without ch
 3. Create and use a private branch.
 4. Commit and push changes.
 5. Merge the current `master` into the local private branch.
-6. Create, review, approve, and merge a Pull Request.
+6. Create, review, approve, and merge a Pull Request for a normal GitHub repository.
 
 <br>
 
@@ -115,17 +114,16 @@ $ git push
 
 ## Check whether master is ahead ##
 
-Before creating or merging a PR, check whether new commits were added to `master`.
+Before creating or merging a PR, fetch remote changes and list the files that the PR would change.
 
 ```
 $ git fetch origin
-$ git diff --name-only origin/master..HEAD
-$ git log --oneline HEAD..origin/master
+$ git diff --name-only origin/master...HEAD
 ```
 
-`git diff --name-only origin/master..HEAD` lists only file names that differ between the current private branch (`HEAD`) and remote `master`; it does not show file contents.
+`git diff --name-only origin/master...HEAD` lists only the file names that the current private branch would change in a Pull Request; it does not show file contents.
 
-No output from `git log` means the private branch already contains the current `master` history. Output means `master` is ahead and the private branch must be updated.
+Run `git merge origin/master` next. Git reports `Already up to date` when the private branch already contains the current `master` history.
 
 ## Merge current master into the local private branch ##
 
@@ -145,7 +143,7 @@ Before creating the Pull Request, list the files that will differ from `master`:
 
 ```
 $ git fetch origin
-$ git diff --name-only origin/master..HEAD
+$ git diff --name-only origin/master...HEAD
 ```
 
 ## Create and merge a Pull Request ##
@@ -156,7 +154,7 @@ $ git diff --name-only origin/master..HEAD
 4. Merge the PR on GitHub only after approval.
 5. Do not merge the private branch into local `master`.
 
-Every merge to `master` requires a Pull Request.
+Every merge to `master` in a normal GitHub repository requires a Pull Request.
 
 #### Create a Pull Request ####
 ![](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/git_001.png)
@@ -196,7 +194,7 @@ $ git push origin --delete <private-branch-name>
 
 # Working with Wiki #
 
-The wiki is also a Git repository. Use the same private-branch and Pull Request workflow.
+GitHub wikis are separate Git repositories. You can use private branches locally, but GitHub does not provide the normal Pull Request workflow for wiki repositories. Only changes pushed to the wiki's default branch are published.
 
 ```
 $ git checkout master
@@ -210,7 +208,24 @@ $ git commit -m "Update wiki instructions"
 $ git push --set-upstream origin <private-branch-name>
 ```
 
-Check `master`, update the private branch if needed, then create and merge a Pull Request.
+Review the branch before publishing it:
+
+```
+$ git fetch origin
+$ git diff --name-only origin/master...HEAD
+$ git diff origin/master...HEAD
+```
+
+After review, merge locally into the wiki's `master` branch and publish it:
+
+```
+$ git checkout master
+$ git pull --ff-only origin master
+$ git merge <private-branch-name>
+$ git push origin master
+```
+
+For documentation that must use Pull Requests, store the Markdown in a normal GitHub repository, use the PR workflow there, and publish the approved content to the wiki afterward.
 
 # Installing and configuring git #
 
