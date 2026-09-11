@@ -1,6 +1,17 @@
 > **SSH Key is needed for Git:** See [SSH Key creation](https://github.com/rajivkanaujia/alphaworks/wiki/SSH-Key-creation-and-validation).
 >
 
+## Contents ##
+
+1. [TLDR](#tldr)
+2. [Background](#background)
+3. [Objective](#objective)
+4. [How will it be done?](#how-will-it-be-done)
+5. [Create and merge a Pull Request](#create-and-merge-a-pull-request)
+6. [Working with Wiki](#working-with-wiki)
+7. [Replace Git history](#replace-git-history)
+8. [Installing and configuring Git](#installing-and-configuring-git)
+
 # TLDR #
 
 Use a private branch for every change. For normal GitHub repositories, do not commit, push, or merge directly to `master`; use a Pull Request.
@@ -226,6 +237,24 @@ $ git push origin master
 ```
 
 For documentation that must use Pull Requests, store the Markdown in a normal GitHub repository, use the PR workflow there, and publish the approved content to the wiki afterward.
+
+## Replace Git history ##
+
+> **Warning:** This is an exceptional recovery or migration procedure. It replaces the visible history on `master` with one new commit and force-pushes it to GitHub. It can disrupt every existing clone, branch, pull request, and fork. Get approval and create a backup before continuing.
+
+This procedure keeps the current working-tree files but removes their earlier Git history from `master`.
+
+```bash
+$ git status
+$ git checkout --orphan temp_branch
+$ git add -A
+$ git commit -m "Replace repository history"
+$ git branch -D master
+$ git branch -m master
+$ git push --force-with-lease origin master
+```
+
+Run it only from a clean working tree. `git add -A` stages every current file, and `git commit -m` creates the single replacement commit. `--force-with-lease` is safer than `--force` because it refuses to overwrite an unexpected remote change.
 
 # Installing and configuring git #
 
