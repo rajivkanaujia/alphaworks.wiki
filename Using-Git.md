@@ -1,225 +1,164 @@
-> **SSH Key is needed for Git:** See [SSH Key creation](https://github.com/rajivkanaujia/alphaworks/wiki/SSH-Key-creation-and-validation). How to configure SSH Key for your github account is mentioned at the end of the document.
+> **SSH Key is needed for Git:** See [SSH Key creation](https://github.com/rajivkanaujia/alphaworks/wiki/SSH-Key-creation-and-validation).
 >
 
 # TLDR #
 
-```
-$ git status
-$ git checkout -b rajiv_001
-$ git pull origin rajiv_001
-$ git add .
-$ git commit -m "Images for the wiki"
-```
-Set the upstream
-```
-$ git push --set-upstream origin rajiv_001
-```
-Push the new feature branch to the remote repo
-```
-$ git push origin rajiv_001
-```
-Create a pull request using the URL in push command
-<br>
-Merge the Pull Request
-<br>
-Confirm Merge
-<br>
-Delete the Private Branch if you are not going to use it in future
+Use a private branch for every change. Do not commit, push, or merge directly to `master`.
 
 ```
-$ git status
-$ git fetch
-$ git merge origin/master
-$ git branch
+$ git clone <SSH repository URL>
+$ cd <repository folder>
 $ git checkout master
-$ git pull
+$ git pull --ff-only origin master
+$ git checkout -b <private-branch-name>
+
+# Make changes
+$ git status
+$ git add <file>
+$ git commit -m "<clear change message>"
+$ git push --set-upstream origin <private-branch-name>
 ```
-<br>
+
+Before merging to `master`, bring the latest remote `master` changes into the local private branch. Resolve and test all changes locally, then push that complete private branch.
+
+```
+$ git fetch origin
+$ git diff --name-only origin/master..HEAD
+$ git log --oneline HEAD..origin/master
+$ git merge origin/master
+$ git push
+```
+
+Create a Pull Request from the fully updated private branch to `master`. Get review and approval, then merge the Pull Request on GitHub.
+
+After the Pull Request is merged:
+
+```
+$ git checkout master
+$ git pull --ff-only origin master
+```
+
 # Background #
-Everyone time someone tries to use source control (like github etd), there is unfortunate fear of using git commands to get the work done. Lets try to simplify the situation.
-Also, I don't want to keep commit (change) histroy of certain files. There is easy path forward.
+
+Git keeps a history of changes. A private branch lets you work safely without changing `master`. A Pull Request (PR) is required for every change merged to `master`.
 
 # Objective #
-1. Create private branch
-2. Make changes
-3. Checkin and commit to private branch
-4. Do a pull request for others to (re)view and approve
-5. Merge the pull request to the main branch
+
+1. Clone the repository.
+2. Update local `master`.
+3. Create and use a private branch.
+4. Commit and push changes.
+5. Merge the current `master` into the local private branch.
+6. Create, review, approve, and merge a Pull Request.
 
 <br>
 
 # How will it be done? #
 
-## Locally ##
-1. We are in Master Branch by default, checkout a new branch
-    ```
-    $ git checkout -b <New Branch Name>
-    ```
-2. Make the changes in the code
-3. Stage files for commit
-	- To add single file for commit
-        ```
-        $ git add <filename>
-        ```
-	- To add All Files for commit
-        ```
-        $ git add .
-        ```
-	- Commit as
-        ```
-        $ git commit -m “<Give Message>”
-        ```
-4. Now we want to push the local branch to the remote. If Branch is not present remotely, new one will be created
-    ```
-    $ git push origin <New Branch Name or same name>
-    ```
+## Clone a repository ##
 
-## Remote : ##
-1. New branch gets created remotely.
-2. Create a PR to compare the newly created branch and the Master.
-3. Share the PR for Approval and Merge the PR.
-4. You can see the new code changes on the Master Branch.
-5. Delete the newly created branch on remote, or continue using it as your private branch (do not forget to `fetch` and `merge` private branches)
+Copy the SSH URL from the GitHub repository, then clone it.
 
-## Deleting wrong commit : ##
-Delete last commit and push to master
 ```
-$ git reset --hard HEAD~1
-
-$ git push origin master --force
+$ git clone git@github.com:<organization>/<repository>.git
+$ cd <repository>
 ```
 
-# Example #
-Add an image file. Note that this example uses newly imaged laptop so some steps will fail for the first time.
+## Start from current master ##
 
-## Setting up new private branch and working in it ##
+Always update `master` before creating a private branch.
 
-### Checking Status ###
-One file under folder "images" has been locally added.
+```
+$ git checkout master
+$ git pull --ff-only origin master
+```
+
+`--ff-only` prevents Git from creating an unexpected merge commit on `master`.
+
+## Create a private branch ##
+
+Use a meaningful private branch name, for example `rajiv_update-wiki`.
+
+```
+$ git checkout -b <private-branch-name>
+```
+
+## Make and commit changes ##
+
+Check the files first. Add only the files intended for the commit.
 
 ```
 $ git status
-On branch master
-Your branch is up to date with 'origin/master'.
-
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	images/apache_001.png
-
-nothing added to commit but untracked files present (use "git add" to track)
-```
-### Creating Private Branch ###
-Now, you can make many changes and keep adding them to private branch and merge to main when ready
-
-```
-$ git checkout -b rajiv_001
-Switched to a new branch 'rajiv_001'
-
-$ git status
-On branch rajiv_001
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	images/apache_001.png
-
-nothing added to commit but untracked files present (use "git add" to track)
+$ git add <file>
+$ git commit -m "<clear change message>"
 ```
 
-### Adding files to the Private Branch ###
-
-```
-$ cd images/
-
-$ git status
-On branch rajiv_001
-Untracked files:
-  (use "git add <file>..." to include in what will be committed)
-	apache_001.png
-
-nothing added to commit but untracked files present (use "git add" to track)
-```
-
-Adding all files under folder images. You can name the file individually, if needed.
+For a reviewed group of changes, add all intended files:
 
 ```
 $ git add .
-
-$ git status
-On branch rajiv_001
-Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
-	new file:   apache_001.png
 ```
 
-Moving to the main folder and checking status again
-```
-$ cd ..
+## Push the private branch ##
 
-$ git status
-On branch rajiv_001
-Changes to be committed:
-  (use "git restore --staged <file>..." to unstage)
-	new file:   images/apache_001.png
-```
-
-### Commit your changes to the Private Branch ###
-If this is the first time you are going this, and your git config is not properly set, you will get errors with instructions on how to fix it. You can perform internet search to find a regulation for the errors.
+The first push creates the remote branch and sets its upstream.
 
 ```
-$ git commit -m "Images for the wiki"
-
-*** Please tell me who you are.
-
-Run
-
-  git config --global user.email "you@example.com"
-  git config --global user.name "Your Name"
-
-to set your account's default identity.
-Omit --global to set the identity only in this repository.
-
-fatal: empty ident name (for <>) not allowed
-
-$ git config --global user.email raj**********.com
-
-$ git config --global user.name "Rajiv Kanaujia"
+$ git push --set-upstream origin <private-branch-name>
 ```
 
-Try `commit` one more time
+Later pushes need only:
 
 ```
-$ git commit -m "Images for the wiki"
-[rajiv_001 270b833] Images for the wiki
- 1 files changed, 0 insertions(+), 0 deletions(-)
- create mode 100644 images/apache_001.png
+$ git push
+```
+
+## Check whether master is ahead ##
+
+Before creating or merging a PR, check whether new commits were added to `master`.
 
 ```
-At this stage, your changes are in your private branch locally. You have to push the changes to the origin
+$ git fetch origin
+$ git diff --name-only origin/master..HEAD
+$ git log --oneline HEAD..origin/master
+```
 
-### Push to Origin and get Pull-Request URL ###
+`git diff --name-only origin/master..HEAD` lists only file names that differ between the current private branch (`HEAD`) and remote `master`; it does not show file contents.
+
+No output from `git log` means the private branch already contains the current `master` history. Output means `master` is ahead and the private branch must be updated.
+
+## Merge current master into the local private branch ##
+
+While still on the local private branch, merge the current remote `master`. This combines your private work with all current `master` changes before any merge to `master` is allowed.
 
 ```
-$ git push --set-upstream origin rajiv_001
-Enumerating objects: 15, done.
-Counting objects: 100% (15/15), done.
-Delta compression using up to 12 threads
-Compressing objects: 100% (13/13), done.
-Writing objects: 100% (13/13), 2.79 MiB | 753.00 KiB/s, done.
-Total 13 (delta 0), reused 0 (delta 0)
-remote:
-remote: Create a pull request for 'rajiv_001' on GitHub by visiting:
-remote:      https://github.com/rajivkanaujia/alphaworks/pull/new/rajiv_001
-remote:
-To https://github.com/rajivkanaujia/alphaworks
- * [new branch]      rajiv_001 -> rajiv_001
-Branch 'rajiv_001' set up to track remote branch 'rajiv_001' from 'origin'.
+$ git merge origin/master
 ```
-### Create a pull request ###
 
-Visit the mentioned URL in the earlier step and create a pull request. Depending on the git setup, you may have one or more reviewer/approver needed for the pull request before you can merge it to master. I am assuming you get the picture on how it will work.
+Resolve any conflicts and test the combined changes locally. Then push the complete private branch.
 
-Use https://github.com/rajivkanaujia/alphaworks/pull/new/rajiv_001 to create a pull request
+```
+$ git push
+```
 
-#### Create a pull request ####
+Before creating the Pull Request, list the files that will differ from `master`:
+
+```
+$ git fetch origin
+$ git diff --name-only origin/master..HEAD
+```
+
+## Create and merge a Pull Request ##
+
+1. Confirm the local private branch contains the current `master` changes, then push it.
+2. On GitHub, create a PR with the private branch as the source and `master` as the target.
+3. Review the changes and request approval.
+4. Merge the PR on GitHub only after approval.
+5. Do not merge the private branch into local `master`.
+
+Every merge to `master` requires a Pull Request.
+
+#### Create a Pull Request ####
 ![](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/git_001.png)
 
 #### Merge the Pull Request ####
@@ -228,164 +167,70 @@ Use https://github.com/rajivkanaujia/alphaworks/pull/new/rajiv_001 to create a p
 #### Confirm Merge ####
 ![](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/git_003.png)
 
-Delete the Private Branch if you are not going to use it in future. I intent to keep using it, so I will skip the delete
-![](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/git_004.png)
+## Update master after the Pull Request ##
 
-
-#### Check the status ####
+After GitHub merges the PR, update your local `master`.
 
 ```
-$ git status
-On branch rajiv_001
-Your branch is up to date with 'origin/rajiv_001'.
-
-nothing to commit, working tree clean
-```
-
-#### Visual of what happened using Sourcetree ####
-![](https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/git_005.png)
-
-
-As you work, keep updating the private branch from the master
-```
-$ git fetch
-
-$ git merge origin/master
-Updating 270b833..e7cb8c3
-Fast-forward
-```
-
-#### Switch to main branch and update ####
-
-```
-$ git status
-On branch rajiv_001
-Your branch is up to date with 'origin/rajiv_001'.
-
-nothing to commit, working tree clean
-```
-
-```
-$ git branch
-  master
-* rajiv_001
-
 $ git checkout master
-Switched to branch 'master'
-Your branch is behind 'origin/master' by 4 commits, and can be fast-forwarded.
-  (use "git pull" to update your local branch)
-
-$ git pull
-Updating ea5534c..c68ebe1
-Fast-forward
- images/apache_001.png    | Bin 0 -> 37518 bytes
-
-$ git status
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-$ git branch
-* master
-  rajiv_001
+$ git pull --ff-only origin master
 ```
 
-#### Switch to private branch ####
+## Continue with the private branch ##
+
+If you kept the private branch, switch back to it and merge the updated local `master` before making more changes.
 
 ```
-$ git checkout rajiv_001
-Switched to branch 'rajiv_001'
-Your branch is up to date with 'origin/rajiv_001'.
+$ git checkout <private-branch-name>
+$ git merge master
+```
 
-$ git branch
-  master
+Resolve any conflicts, if needed, then continue working and push the branch when ready.
+
+Optionally delete the private branch after it is merged:
+
+```
+$ git branch -d <private-branch-name>
+$ git push origin --delete <private-branch-name>
 ```
 
 # Working with Wiki #
 
-```
-$ git pull
-
-$ git checkout -b wiki_001
-
-$ git branch
-  master
-* wiki_001
-$ git status
-On branch wiki_001
-nothing to commit, working tree clean
-```
-
-Make changes
-Check what changed
+The wiki is also a Git repository. Use the same private-branch and Pull Request workflow.
 
 ```
-$ git status
-```
-
-Commit changes
-
-```
-$ git commit -m "Modified images"
-$ git push --set-upstream origin wiki_001
 $ git checkout master
-$ git merge wiki_001
-$ git push
+$ git pull --ff-only origin master
+$ git checkout -b <private-branch-name>
+
+# Edit wiki pages
 $ git status
+$ git add <file>
+$ git commit -m "Update wiki instructions"
+$ git push --set-upstream origin <private-branch-name>
 ```
 
-# Deleting Change/Commit History TL/DR #
+Check `master`, update the private branch if needed, then create and merge a Pull Request.
+
+# Installing and configuring git #
 
 ```
-git checkout --orphan temp_branch
-git add -A
-git commit -am "git history purge commit"
-git branch -D master
-git branch -m master
-git push -f origin master
+$ brew install git
 ```
 
-# Installing and configuring git
-```
-$ brew install git 
-```
+If you do not have an SSH key, see [SSH Key creation](https://github.com/rajivkanaujia/alphaworks/wiki/SSH-Key-creation-and-validation).
 
-If you don't have a SSH key, create a ssh key. See [SSH Key creation](https://github.com/rajivkanaujia/alphaworks/wiki/SSH-Key-creation-and-validation). Use the SSH key for Github. 
+## Configure Git ##
 
-## Configure Git ## 
-**Step 1:** Copy Your Public RSA Key. You need to copy the exact text contents of your public key (the file ending in .pub), not your private key. Run the appropriate command in your terminal or command prompt to copy it directly to your clipboard: 
+Set the name and email used in commits.
 
 ```
-pbcopy < ~/.ssh/id_rsa.pub
+$ git config --global user.name "Your Name"
+$ git config --global user.email "you@example.com"
 ```
 
-**Step 2:** Add the Key to Your GitHub Account. After copying your public key, you need to add it to your GitHub account. Here are the steps to do so: 
-
-1. Log in to your account on GitHub.
-2. Click your profile picture in the upper-right corner and select Settings.
-3. Scroll down to the "Access" section on the left sidebar and click SSH and GPG keys.
-4. Click the green New SSH key button.
-5. In the Title field, type a memorable name (e.g., "My Personal Laptop").
-6. Leave the Key type as "Authentication Key".
-7. Paste your copied public key directly into the Key text field.
-8. Click Add SSH key and confirm your GitHub password if prompted.
-
-**Step 3:** Test Your Connection. Before trying to download or upload code, verify that the connection works by running this command in your terminal:
+Test GitHub SSH access:
 
 ```
 $ ssh -T git@github.com
-The authenticity of host 'github.com (140.82.112.3)' can't be established.
-ED25519 key fingerprint is: SHA256:+DiY3wsomekeyZisF/zLDsomekeyCOqU
-This key is not known by any other names.
-Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
-Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
-Hi rajivkanaujia! You've successfully authenticated, but GitHub does not provide shell access.
 ```
-
-**What does this mean?**
-* Authentication Succeeded: GitHub verified your RSA key.
-* No Remote Control: GitHub is a code hosting platform, not a cloud server. It blocks you from logging into their servers to run terminal commands or browse their files.
-
----
-**Note**: If you like the instructions here, please refer it on your posts/documentation. Contact me if there are corrections needed.
-

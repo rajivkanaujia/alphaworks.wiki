@@ -267,6 +267,331 @@ total 8357224
 -rw-r--r--@ 1 rajiv  staff  4265146304 Sep  3 16:05 v1-5-pruned-emaonly.safetensors
 ```
 
+# Installing ComfyUI Manager
+
+This guide assumes ComfyUI is cloned at `~/Development/git/ComfyUI`. The usual Manager installation places its repository inside `custom_nodes`, which makes the ComfyUI checkout dirty.
+
+Instead, clone ComfyUI-Manager beside ComfyUI and link it into `custom_nodes`:
+
+```
+~/Development/git/
+├── ComfyUI/           # upstream ComfyUI clone; keep clean
+├── ComfyUI-Manager/   # external Manager clone
+```
+
+
+## Clone ComfyUI-Manager
+
+```
+$ cd ~/Development/git
+
+$ pwd
+/Users/rajiv/Development/git
+
+$ git clone https://github.com/comfy-org/ComfyUI-Manager
+Cloning into 'ComfyUI-Manager'...
+remote: Enumerating objects: 32252, done.
+remote: Counting objects: 100% (752/752), done.
+remote: Compressing objects: 100% (353/353), done.
+remote: Total 32252 (delta 590), reused 399 (delta 399), pack-reused 31500 (from 4)
+Receiving objects: 100% (32252/32252), 179.43 MiB | 37.92 MiB/s, done.
+Resolving deltas: 100% (23917/23917), done.
+```
+
+## Create a symlink 
+
+Define the External ComfyUI Manager source and the expected symlink path.
+
+```
+$ ln -s /Users/rajiv/Development/git/ComfyUI-Manager \
+  /Users/rajiv/Development/git/ComfyUI/custom_nodes/ComfyUI-Manager
+```
+
+To make it clean, we will create a ComfyUI launcher script later. A sample launcher script is provided at the end of wiki.
+
+**Restart ComfyUI**. Look for ComfyUI-Manager text in the ComfyUI console. If you see the ComfyUI-Manager text, then the symlink was created successfully.
+
+```
+
+[INFO] setup plugin alembic.autogenerate.schemas
+[INFO] setup plugin alembic.autogenerate.tables
+[INFO] setup plugin alembic.autogenerate.types
+.
+.
+.
+[INFO] Starting server
+
+[INFO] To see the GUI go to: http://127.0.0.1:8188
+[INFO] [ComfyUI-Manager] default cache updated: https://raw.githubusercontent.com/ltdrdata/ComfyUI-Manager/main/alter-list.json
+[INFO] [ComfyUI-Manager] default cache updated: https://raw.githubusercontent.com/ltdrdata/ComfyUI-Manager/main/model-list.json
+[INFO] [ComfyUI-Manager] default cache updated: https://raw.githubusercontent.com/ltdrdata/ComfyUI-Manager/main/github-stats.json
+[INFO] [ComfyUI-Manager] default cache updated: https://raw.githubusercontent.com/ltdrdata/ComfyUI-Manager/main/custom-node-list.json
+[INFO] [ComfyUI-Manager] default cache updated: https://raw.githubusercontent.com/ltdrdata/ComfyUI-Manager/main/extension-node-map.json
+```
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_003.png" width=70% height=70%>
+
+
+
+# Configure local Ollama for ComfyUI
+
+To use Ollama with ComfyUI, you need to configure the Ollama server to be accessible from the ComfyUI server. Here are the steps to configure local Ollama for ComfyUI:
+
+## Verify Ollama
+```
+$ ollama list
+NAME                  ID              SIZE      MODIFIED
+qwen2.5-coder:1.5b    d7372fd82851    986 MB    32 hours ago
+deepseek-r1:14b       c333b7232bdb    9.0 GB    32 hours ago
+mistral:latest        6577803aa9a0    4.4 GB    32 hours ago
+qwen3-coder:30b       06c1097efce0    18 GB     32 hours ago
+llama3.2:latest       a80c4f17acd5    2.0 GB    32 hours ago
+```
+
+Verify that Ollama is running:
+```
+$ curl http://127.0.0.1:11434/api/tags
+```
+
+## Configure ComfyUI to use Ollama
+- Start ComfyUI using your startup script so the Manager link is created.
+- In ComfyUI, open **Manager --> Install Custom Nodes**.
+- Search for **comfyui-ollama**.
+- Select the one by **Stav Sapir** and install it.
+- Restart ComfyUI.
+
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_004.png" width=70% height=70%>
+<br>
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_005.png" width=70% height=70%>
+
+
+# Building your first ComfyUI Workflow
+
+This workflow uses Ollama to write the positive prompt, then uses a normal ComfyUI checkpoint to generate and save an image. Ollama alone does not generate the image.
+
+**Create a workflow containing**:
+- Ollama Connectivity
+- Ollama Generate
+- optionally, Ollama Options
+
+Note: There is no “Create workflow” button. A workflow is simply the nodes placed on the canvas.
+
+**First, confirm the Ollama extension is actually loaded**:
+  1. Restart ComfyUI after installing comfyui-ollama.
+	2. In the browser, hard refresh with ⌘⇧R.
+	3. On an empty part of the canvas, double-click.
+	4. Type Ollama.
+
+You should see nodes named:
+- Ollama Connectivity
+- Ollama Generate
+- Ollama Options
+- Ollama Chat
+
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_006.png" width=70% height=70%>
+
+## First Minimal Workflow
+Once the mentioned nodes appear, create this minimal workflow:
+```
+Ollama Connectivity --> Ollama Generate --> CLIP Text Encode (positive) --> your image workflow
+```
+Ollama Connectivity connects to Ollama, which generates text based on the input. The generated text is then encoded using CLIP Text Encode (positive) to prepare it for the image workflow.
+
+## Ollama Connectivity
+In Ollama Connectivity, set:
+- Host: http://127.0.0.1:11434
+- Model: llama3.2:latest
+
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_007.png" width=70% height=70%>
+
+## Ollama Generate
+Add Ollama Generate node. Give the Generate node a system instruction and request, for example:
+
+**System prompt**: 
+- Write a concise, detailed, photographic image-generation prompt.
+Return only the prompt; do not explain it.
+
+**User prompt**: 
+- A cinematic nighttime street scene in Tokyo during rain, neon reflections, 35mm film.
+
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_008.png" width=70% height=70%>
+
+## CLIP Text Encode (positive)
+Add CLIP Text Encode (Prompt) node and rename it to CLIP Text Encode (positive)
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_009.png" width=70% height=70%>
+
+## Connect the nodes 
+See the diagram. Connect the Generate node’s text result to your image workflow’s positive CLIP Text Encode input.
+Start with llama3.2:latest or qwen2.5-coder:1.5b; they will be much less demanding alongside ComfyUI than deepseek-r1:14b or qwen3-coder:30b.
+
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_010.png" width=70% height=70%>
+
+# Adding Image Generation nodes to the workflow
+
+## Target workflow 
+```
+Ollama Connectivity → Ollama Generate → CLIP Text Encode (positive)
+                        ↓
+  Checkpoint Loader → KSampler → VAE Decode → Save Image
+```
+A standard ComfyUI image workflow also needs:
+- Checkpoint Loader
+- Empty Latent Image
+- CLIP Text Encode (negative)
+- KSampler
+- VAE Decode
+- Save Image
+
+## Connections
+- Checkpoint Loader MODEL → KSampler model
+- Checkpoint Loader CLIP → positive CLIP Text Encode clip
+- Checkpoint Loader CLIP → negative CLIP Text Encode clip
+- Ollama Generate result → positive CLIP Text Encode text
+- positive CLIP Text Encode CONDITIONING → KSampler positive
+- negative CLIP Text Encode CONDITIONING → KSampler negative
+- Empty Latent Image LATENT → KSampler latent_image
+- KSampler LATENT → VAE Decode samples
+- Checkpoint Loader VAE → VAE Decode vae
+- VAE Decode IMAGE → Save Image images
+
+The steps will be detailed in next section. 
+The Save Image node is the output node that removes the error. Use a known working image workflow/template first, then replace only its positive prompt text with the Ollama-generated result.
+
+## Steps to build the workflow
+
+1. Keep your existing nodes:
+    * Ollama Connectivity
+    * Ollama Generate
+    * CLIP Text Encode (Positive)
+
+2. Connect the Ollama Connectivity node to Ollama Generate. 
+    * Connect `Ollama Connectivity connection → Ollama Generate connectivity`
+    * On Ollama Generate, use:
+      * System:
+        ```
+        Write a concise, detailed, photographic image-generation prompt. 
+        Return only the prompt; do not explain it.
+        ```
+      * Prompt:
+        ```
+        A cinematic nighttime street scene in Tokyo during rain, neon reflections, 35mm film.
+        ```
+3. On the positive CLIP Text Encode (Positive) node, right-click it and choose Convert text to input. 
+    * Connect: `Ollama Generate result → positive CLIP Text Encode text`
+4. Add these nodes by double-clicking a blank part of the canvas and searching each name:
+    * Load Checkpoint
+        * In Load Checkpoint, select an available checkpoint from the ckpt_name dropdown. 
+    * CLIP Text Encode (Prompt) ← add a second one for negative prompt
+        * Rename it to `CLIP Text Encode (Negative)`
+        * In this second CLIP Text Encode (Negative) node, manually enter this negative prompt: 
+            * `blurry, low quality, distorted, text, watermark`
+        * Do not convert this negative text field to an input.
+    * Empty Latent Image
+        * width: 512
+        * height: 512
+        * batch_size: 1
+    * KSampler
+        * seed: 12345
+        * steps: 20
+        * cfg: 6
+        * sampler_name: euler
+        * scheduler: normal
+        * denoise: 1.0
+    * VAE Decode
+    * Save Image
+
+## Wire these nodes to generate image
+The Ollama node generates the image prompt, ComfyUI generates the image, and Save Image writes it to ComfyUI’s output folder.
+Wire the normal image-generation nodes exactly like this:
+* Load Checkpoint MODEL → KSampler model
+* Load Checkpoint CLIP → positive CLIP Text Encode clip
+* Load Checkpoint CLIP → negative CLIP Text Encode clip
+* positive CLIP Text Encode CONDITIONING → KSampler positive
+* negative CLIP Text Encode CONDITIONING → KSampler negative
+* Empty Latent Image LATENT → KSampler latent_image
+* KSampler LATENT → VAE Decode samples
+* Load Checkpoint VAE → VAE Decode vae
+* VAE Decode IMAGE → Save Image images
+
+The finished structure is:
+```
+Ollama Connectivity → Ollama Generate → Positive CLIP Text Encode
+                       ↓
+Load Checkpoint → KSampler → VAE Decode → Save Image
+      ├─ CLIP → Positive CLIP Text Encode → KSampler
+      ├─ CLIP → Negative CLIP Text Encode → KSampler
+      └─ VAE  → VAE Decode
+Empty Latent Image → KSampler
+```
+
+At the end, the workflow will look similar to the image below. 
+<br>
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_011.png" width=70% height=70%>
+<br>
+
+
+Click Run to Queue the Prompt. Check the generated image.
+
+  * Image is generated at ComfyUI/output folder
+`/Users/rajiv/Development/git/ComfyUI/output`. We will change this location too later in the next section.
+
+  * Workflows are saved at 
+`/Users/rajiv/Development/git/ComfyUI/user/default/workflows/`. We will change this location too later in the next section.
+    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_012.png" width=70% height=70%>
+
+
+# Organizing your ComfyUI structure
+
+This layout keeps the upstream ComfyUI clone clean while placing workflows and generated images in separate, manageable locations.
+
+Use the following structure:
+
+```
+~/Development/git/
+├── ComfyUI/              # upstream ComfyUI clone; keep clean
+├── ComfyUI-Manager/      # external Manager clone
+└── ComfyUI-Workflows/    # your private GitHub repository
+```
+
+In ComfyUI-Workflows, store only small, versionable files:
+
+```
+ComfyUI-Workflows/
+├── workflows/          # saved ComfyUI .json workflow files
+├── notes/              # model/prompt/setup notes
+├── README.md
+└── .gitignore
+```
+
+Make ComfyUI's saved-workflows directory a symlink to the separate workflow repository:
+```
+ComfyUI/user/default/workflows
+    → ~/Development/git/ComfyUI-Workflows/workflows
+```
+
+If the existing `workflows` directory is empty, remove it first, then create the link:
+
+```bash
+$ rmdir /Users/rajiv/Development/git/ComfyUI/user/default/workflows
+$ ln -s /Users/rajiv/Development/git/ComfyUI-Workflows/workflows \
+  /Users/rajiv/Development/git/ComfyUI/user/default/workflows
+```
+
+Then when you use Save in ComfyUI, the JSON workflow is saved directly into ComfyUI-Workflows/workflows, not inside the ComfyUI clone.
+
+The launcher starts ComfyUI with a dedicated output directory:
+```
+python main.py --output-directory "$HOME/Downloads/ComfyUI-Renders"
+```
+
+This keeps generated images separate in `ComfyUI-Renders`:
+```
+--output-directory /Users/rajiv/Downloads/ComfyUI-Renders
+```
+
+# ComfyUI scripts
+
+For current start, stop, and update instructions, including the iTerm2 panel layout and the reason for the script design, see [Scripts](Scripts).
+
 ---
 
 **Note:** If you find these instructions useful, please reference this wiki in your posts or documentation. Contact me if corrections are needed.
