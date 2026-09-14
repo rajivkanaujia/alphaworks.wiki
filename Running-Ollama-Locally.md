@@ -198,7 +198,19 @@ Before section 2, confirm that `ollama list` shows your models, Docker Desktop i
 
 ### 1.10 Scripts
 
-Use the maintained [Scripts](Scripts) page for the current Ollama, SearXNG, Open WebUI, ComfyUI, and all-in-one scripts. It includes the start, stop, and update commands, their order, and local addresses.
+Use the maintained [Scripts](Scripts) page for the current scripts. For Ollama:
+
+1. [Start Ollama](Scripts#ollama) with `ollama_start.sh`.
+2. [Stop Ollama](Scripts#ollama) with `ollama_stop.sh`.
+3. [Update installed Ollama models](Scripts#ollama) with `ollama_update.sh`.
+
+For the complete local AI setup:
+
+1. [Start all AI services](Scripts#ai-work) with `ai_start.sh`.
+2. [Stop all AI services](Scripts#ai-work) with `ai_stop.sh`.
+3. [Update all AI services](Scripts#ai-work) with `ai_update.sh`.
+
+The same page also contains the SearXNG, Open WebUI, and ComfyUI scripts.
 
 ## 2. Enable Internet Search
 
@@ -636,7 +648,13 @@ docker compose stop
 
 These manage Docker services. Use the Ollama startup method from section 1 separately.
 
-### 3.11 Sample scripts: start, stop, and update SearXNG
+### 3.11 SearXNG scripts
+
+Use the maintained [SearXNG scripts](Scripts#searxng):
+
+1. [Start SearXNG](Scripts#searxng) with `searxng_start.sh`.
+2. [Stop SearXNG](Scripts#searxng) with `searxng_stop.sh`.
+3. [Update SearXNG](Scripts#searxng) with `searxng_update.sh`.
 
 The Docker scripts below and in section 3.12 assume you have completed this section's migration. Place the scripts next to the `docker` folder in your own repository:
 
@@ -761,7 +779,13 @@ echo
 echo "Update complete. Persistent SearXNG and Valkey volumes were not changed."
 ```
 
-### 3.12 Sample scripts: start, stop, and update Open WebUI
+### 3.12 Open WebUI scripts
+
+Use the maintained [Open WebUI scripts](Scripts#open-webui):
+
+1. [Start Open WebUI](Scripts#open-webui) with `webui_start.sh`.
+2. [Stop Open WebUI](Scripts#open-webui) with `webui_stop.sh`.
+3. [Update Open WebUI](Scripts#open-webui) with `webui_update.sh`.
 
 Use the same `scripts`/`docker` layout shown in section 3.11. These examples read `docker/open-webui/compose.yaml` and its local configuration. Keep the external `open-webui` data volume configured as described in section 3.4.
 
@@ -887,7 +911,7 @@ The original download was approximately 9.0 GB. Use `/bye` to leave the terminal
 ollama list
 ```
 
-For the iTerm2-based startup alternative, use the `ollama_start.sh` sample in [section 1.10](#110-sample-scripts-start-stop-and-update-ollama-models). Choose either the service or the script-based approach described there.
+For the iTerm2-based startup alternative, use [`ollama_start.sh`](Scripts#ollama). Choose either the Homebrew service or the script-based approach; do not start both server methods at the same time.
 
 ### 4.3 Enable permission to use multiple models
 

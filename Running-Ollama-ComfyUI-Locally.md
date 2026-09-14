@@ -401,7 +401,7 @@ In Ollama Connectivity, set:
 - Host: http://127.0.0.1:11434
 - Model: llama3.2:latest
 
-<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_007.png" width=70% height=70%>
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_007.png" width=50% height=50%>
 
 ## Ollama Generate
 Add Ollama Generate node. Give the Generate node a system instruction and request, for example:
@@ -413,11 +413,11 @@ Return only the prompt; do not explain it.
 **User prompt**: 
 - A cinematic nighttime street scene in Tokyo during rain, neon reflections, 35mm film.
 
-<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_008.png" width=70% height=70%>
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_008.png" width=50% height=50%>
 
 ## CLIP Text Encode (positive)
 Add CLIP Text Encode (Prompt) node and rename it to CLIP Text Encode (positive)
-<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_009.png" width=70% height=70%>
+<img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_009.png" width=50% height=50%>
 
 ## Connect the nodes 
 See the diagram. Connect the Generate node’s text result to your image workflow’s positive CLIP Text Encode input.
@@ -536,7 +536,7 @@ Click Run to Queue the Prompt. Check the generated image.
 
   * Workflows are saved at 
 `/Users/rajiv/Development/git/ComfyUI/user/default/workflows/`. We will change this location too later in the next section.
-    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_012.png" width=70% height=70%>
+    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_012.png" width=40% height=40%>
 
 
 # Organizing your ComfyUI structure
@@ -588,9 +588,21 @@ This keeps generated images separate in `ComfyUI-Renders`:
 --output-directory /Users/rajiv/Downloads/ComfyUI-Renders
 ```
 
-# ComfyUI scripts
+# 5. ComfyUI scripts
 
-For current start, stop, and update instructions, including the iTerm2 panel layout and the reason for the script design, see [Scripts](Scripts).
+The maintained [ComfyUI scripts](Scripts#comfyui) include the iTerm2 panel layout and the reason for the script design.
+
+## 5.1 Start ComfyUI ##
+
+Use [`comfyui_start.sh`](Scripts#comfyui) to create or verify the ComfyUI-Manager link, prepare the render directory, and start ComfyUI.
+
+## 5.2 Stop ComfyUI ##
+
+Use [`comfyui_stop.sh`](Scripts#comfyui) to stop ComfyUI and optionally remove the ComfyUI-Manager symlink.
+
+## 5.3 Update ComfyUI ##
+
+Use [`comfyui_update.sh`](Scripts#comfyui) to update ComfyUI and ComfyUI-Manager and refresh their Python requirements.
 
 ---
 
