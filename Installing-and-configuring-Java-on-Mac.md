@@ -1,25 +1,18 @@
 > **Mac platform:** Unless otherwise noted, the Mac instructions were originally performed on Intel-based Macs.
 
-# Removing the "system" JVM installed and maintained by Software Update
+# Check installed Java development kits
 
-* Uninstalling Java 6 to replace with newer version of Java
-```
-    $ sudo rm -rf /System/Library/Java/JavaVirtualMachines/1.6.0.jdk
-```
+Run `/usr/libexec/java_home -V` to list the JDKs macOS detects. Choose the version required by your project. Leave system-managed files under `/System/Library` in place.
 
-* Remove any Java Developer Previews
-```
-    $ sudo rm -rf /System/Library/Java/JavaVirtualMachines/1.6.0.jdk
-```
+## Historical reference for Intel Macs
 
-# Installing Legacy Java 6 runtime #
-* If you need to use Java for OS X 2017-001, install the [Legacy Java](https://support.apple.com/kb/DL1572?locale=en_US)
+The [Apple Java 6 runtime](https://support.apple.com/kb/DL1572?locale=en_US) was intended for older applications. The Java 8 and Bash examples below document an older development setup.
 
 # Installing Java and adding JAVA_HOME #
 * Download Java from https://www.java.com/en/download/
 * **NOTE:** To run Java 8 from the Terminal when using java -version, you need to install the [JDK](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) not JRE
 
-## Install latest version of Java ##
+## Example Java version output ##
 Once you have installed Java, you should be able to type Java on the Terminal to get an output like -
 
 ```
