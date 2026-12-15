@@ -102,7 +102,7 @@ start_service "ComfyUI" "comfyui_start.sh"
 
 confirm_service "Ollama" "http://127.0.0.1:11434"
 confirm_service "SearXNG" "http://127.0.0.1:8080"
-confirm_service "Open WebUI" "http://127.0.0.1:3000"
+confirm_service "Open WebUI" "http://127.0.0.1:11435"
 confirm_service "ComfyUI" "http://127.0.0.1:8188"
 
 log_info "All AI services are running."
@@ -152,7 +152,7 @@ stop_service "SearXNG" "searxng_stop.sh"
 stop_service "Ollama" "ollama_stop.sh"
 
 confirm_stopped "ComfyUI" "http://127.0.0.1:8188"
-confirm_stopped "Open WebUI" "http://127.0.0.1:3000"
+confirm_stopped "Open WebUI" "http://127.0.0.1:11435"
 confirm_stopped "SearXNG" "http://127.0.0.1:8080"
 confirm_stopped "Ollama" "http://127.0.0.1:11434"
 
@@ -697,7 +697,7 @@ log_info "Update complete. Persistent SearXNG and Valkey volumes were not change
 <details>
 <summary><code>webui_start.sh</code> — start Open WebUI</summary>
 
-Starts Docker Desktop when needed, then starts Open WebUI at `http://localhost:3000`.
+Starts Docker Desktop when needed, then starts Open WebUI at `http://localhost:11435`.
 
 ```bash
 #!/usr/bin/env bash
@@ -736,7 +736,7 @@ ensure_docker
 
 log_info "Starting Open WebUI."
 docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/compose.yaml" up -d
-log_info "Open WebUI is available at http://localhost:3000"
+log_info "Open WebUI is available at http://localhost:11435"
 ```
 </details>
 

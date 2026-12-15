@@ -1,9 +1,10 @@
 > **Mac platform:** This guide documents an Apple Silicon (`arm64`) Mac. Screenshots and version output reflect the original setup.
 
-# Running ComfyUI Locally
+# 1. Running ComfyUI Locally
 
-## Prerequaisites
-Make sure you have brew and python installed
+## 1.1 Prerequisites
+
+Make sure Homebrew and Python are installed.
 ```
 $ brew doctor
 Your system is ready to brew.
@@ -12,7 +13,7 @@ $ python3 --version
 Python 3.14.7
 ```
 
-Check for PyTorch. If it's not found as shown in the message below, then it needs to be installed in next step. 
+Check for PyTorch. If it is not installed, as shown below, install it in the next step.
 
 ```
 $ pip3 show torch
@@ -22,17 +23,16 @@ $ conda list torch
 CondaValueError: No packages match 'torch'.
 ```
 
-I use `conda` to manage my python installations. 
-See [Installing python with miniconda on apple silica](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-python-with-miniconda-on-apple-silica).
+This guide uses `conda` to manage Python installations. See [Installing Python with Miniconda on Apple Silicon](https://github.com/rajivkanaujia/alphaworks/wiki/Installing-python-with-miniconda-on-apple-silica).
 
-TLDR for python, conda and using envs: 
+Summary for Python, Conda, and environments:
 - `$ brew install --cask miniconda`
-- To use python 3.12 you need to create a conda environment with python 3.12. `$ conda create -n py_env_312 python=3.12 -y`
+- Create a Python 3.12 environment: `$ conda create -n py_env_312 python=3.12 -y`
 - `$ conda init bash`
 - `$ conda activate py_env_312`
 - Your new prompt will have a prefix `(py_env_312) $`
 
-### Install PyTorch and other dependencies
+### 1.1.1 Install PyTorch and dependencies
 
 ```
 (py_env_312) 13:08 $ conda install pytorch torchvision torchaudio -c pytorch -y
@@ -53,18 +53,18 @@ WARNING conda.conda_pypi.main:notify_externally_managed_future(156):
     https://docs.conda.io/projects/conda/en/stable/new-features.html
 ```
 
-### Validate if your local machine can even run ComfyUI
+### 1.1.2 Validate that your Mac can run ComfyUI
 
-Check to confirm PyTorch can see your M5's powerful graphics cores (called MPS):
+Confirm that PyTorch can use the Mac GPU through MPS:
 ```
 (py_env_312) $ python -c "import torch; print('PyTorch Version:', torch.__version__); print('M5 GPU Acceleration Available?:', torch.backends.mps.is_available())"
 PyTorch Version: 2.5.1
 M5 GPU Acceleration Available?: True
 ```
 
-# Installing ComfyUI
+# 2. Install ComfyUI
 
-ComfyUI is a Python package that can be installed using pip. Clone the ComfyUI repository into a directory of your choice. For example, I cloned it into the `ComfyUI` directory in my home directory. You can do this by running the following command in your terminal. Replace `~/Development/git/ComfyUI` with the path where you
+Clone the ComfyUI repository into a directory of your choice. This guide uses `~/Development/git/ComfyUI`.
 
 ```
 $ cd ~/Development/git/
@@ -83,9 +83,7 @@ Resolving deltas: 100% (33393/33393), done.
 ```
 
 
---
-ComfyUI is a Python application that needs some dependencies to run properly. These dependencies are listed in the requirements.txt file. To install these dependencies, you can use the pip3 command
-**Go to the cloned folder using the** `cd` **command**. Check if you are at the right location.
+ComfyUI dependencies are listed in `requirements.txt`. Move to the cloned folder, confirm the location, and install them into the active `py_env_312` environment.
 ```
 $ cd ~/Development/git/ComfyUI
 
@@ -95,19 +93,15 @@ $ pwd
 $ pip3 install -r requirements.txt
 ```
 
-Now we have ComfyUI installed
+ComfyUI is now installed. Test it from the same folder.
 
-----
-Test if its working
-$ pwd
-/Users/rajiv/Development/git/ComfyUI
+## 2.1 First run and troubleshooting
 
-## First run and resolving issues
+ComfyUI normally starts without errors. If it fails, search for the complete error message and confirm that the `py_env_312` environment is active.
 
-Generally, there will not be any error. If there is an error, du an internet search to find a resolution. Paste the entire error on the search box. 
+### 2.1.1 Resolve a version-compatibility crash
 
-### Resolving version compatibility crash
-In my example, the error is a version compatibility crash between comfy_kitchen and PyTorch occurring during the startup of ComfyUI
+In this example, ComfyUI fails to start because of a compatibility issue between `comfy_kitchen` and PyTorch.
 
 ```
 $ pwd
@@ -162,9 +156,9 @@ ValueError: infer_schema(func): Parameter kernel_size has unsupported type list[
 ```
 </details>
 
-###Fixing error is caused by a type annotation incompatibility
+### 2.1.2 Fix a type-annotation incompatibility
 
-Edit file. I am using VS Code to edit this.
+Edit the following file. This example uses VS Code.
 `/opt/homebrew/Caskroom/miniconda/base/envs/py_env_312/lib/python3.12/site-packages/comfy_kitchen/backends/eager/na.py`
 
 ```
@@ -200,7 +194,7 @@ def na3d(
 ) -> torch.Tensor:
 ```
 
-### Upgrading PyTorch to process the change
+### 2.1.3 Upgrade PyTorch
 ```
 $ pip install --upgrade torch torchvision torchaudio
 Requirement already satisfied: torch in /opt/homebrew/Caskroom/miniconda/base/envs/py_env_312/lib/python3.12/site-packages (2.5.1)
@@ -215,7 +209,7 @@ Collecting torch
 Successfully installed sympy-1.14.0 torch-2.14.0 torchaudio-2.11.0 torchvision-0.29.0
 ```
 
-Restart your terminal. load the right python enviroment `$ conda activate py_env_312` and run the `python main.py` script again.
+Restart Terminal, activate the correct environment with `conda activate py_env_312`, then run `python main.py` again.
 
 ```
 (py_env_312) 14:40 $ python main.py
@@ -236,18 +230,18 @@ Restart your terminal. load the right python enviroment `$ conda activate py_env
 [INFO] To see the GUI go to: http://127.0.0.1:8188
 ```
 
-Your last message indicates success and that the server is running. You can access the GUI by visiting `http://127.0.0.1:8188`. 
+The final message confirms that the server is running. Open `http://127.0.0.1:8188` to use the ComfyUI interface.
 
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_001.png" width=70% height=70%>
 
 
-## Add a model that works with ComfyUI
+## 2.2 Add a model that works with ComfyUI
 
-Using Stable Diffusion model. It is located at 
+This example uses the Stable Diffusion v1.5 model:
 https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/tree/main
 
 
-Download the model 'v1-5-pruned-emaonly.safetensors' and place it in the ComfyUI checkpoint folder. Use curl to download the file directly to the needed folder.
+Download `v1-5-pruned-emaonly.safetensors` into the ComfyUI checkpoints folder. Use `curl` to save it directly to that location.
 
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_002.png" width=70% height=70%>
 
@@ -267,7 +261,7 @@ total 8357224
 -rw-r--r--@ 1 rajiv  staff  4265146304 Sep  3 16:05 v1-5-pruned-emaonly.safetensors
 ```
 
-# Installing ComfyUI Manager
+# 3. Install ComfyUI Manager
 
 This guide assumes ComfyUI is cloned at `~/Development/git/ComfyUI`. The usual Manager installation places its repository inside `custom_nodes`, which makes the ComfyUI checkout dirty.
 
@@ -280,7 +274,7 @@ Instead, clone ComfyUI-Manager beside ComfyUI and link it into `custom_nodes`:
 ```
 
 
-## Clone ComfyUI-Manager
+## 3.1 Clone ComfyUI-Manager
 
 ```
 $ cd ~/Development/git
@@ -298,18 +292,18 @@ Receiving objects: 100% (32252/32252), 179.43 MiB | 37.92 MiB/s, done.
 Resolving deltas: 100% (23917/23917), done.
 ```
 
-## Create a symlink 
+## 3.2 Create a symlink
 
-Define the External ComfyUI Manager source and the expected symlink path.
+Create a link from ComfyUI's `custom_nodes` directory to the external Manager checkout.
 
 ```
 $ ln -s /Users/rajiv/Development/git/ComfyUI-Manager \
   /Users/rajiv/Development/git/ComfyUI/custom_nodes/ComfyUI-Manager
 ```
 
-To make it clean, we will create a ComfyUI launcher script later. A sample launcher script is provided at the end of wiki.
+`comfyui_start.sh` creates this link automatically when it is missing. See [Scripts](Scripts#comfyui) for the maintained launcher.
 
-**Restart ComfyUI**. Look for ComfyUI-Manager text in the ComfyUI console. If you see the ComfyUI-Manager text, then the symlink was created successfully.
+**Restart ComfyUI**. If the console shows `ComfyUI-Manager` messages, the symlink is working.
 
 ```
 
@@ -332,11 +326,11 @@ To make it clean, we will create a ComfyUI launcher script later. A sample launc
 
 
 
-# Configure local Ollama for ComfyUI
+# 4. Configure local Ollama for ComfyUI
 
-To use Ollama with ComfyUI, you need to configure the Ollama server to be accessible from the ComfyUI server. Here are the steps to configure local Ollama for ComfyUI:
+To use Ollama with ComfyUI, make sure the local Ollama server is running and install the ComfyUI Ollama extension.
 
-## Verify Ollama
+## 4.1 Verify Ollama
 ```
 $ ollama list
 NAME                  ID              SIZE      MODIFIED
@@ -352,7 +346,7 @@ Verify that Ollama is running:
 $ curl http://127.0.0.1:11434/api/tags
 ```
 
-## Configure ComfyUI to use Ollama
+## 4.2 Configure ComfyUI to use Ollama
 - Start ComfyUI using your startup script so the Manager link is created.
 - In ComfyUI, open **Manager --> Install Custom Nodes**.
 - Search for **comfyui-ollama**.
@@ -364,7 +358,7 @@ $ curl http://127.0.0.1:11434/api/tags
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_005.png" width=70% height=70%>
 
 
-# Building your first ComfyUI Workflow
+# 5. Build your first ComfyUI workflow
 
 This workflow uses Ollama to write the positive prompt, then uses a normal ComfyUI checkpoint to generate and save an image. Ollama alone does not generate the image.
 
@@ -389,22 +383,22 @@ You should see nodes named:
 
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_006.png" width=70% height=70%>
 
-## First Minimal Workflow
+## 5.1 First minimal workflow
 Once the mentioned nodes appear, create this minimal workflow:
 ```
 Ollama Connectivity --> Ollama Generate --> CLIP Text Encode (positive) --> your image workflow
 ```
 Ollama Connectivity connects to Ollama, which generates text based on the input. The generated text is then encoded using CLIP Text Encode (positive) to prepare it for the image workflow.
 
-## Ollama Connectivity
+## 5.2 Ollama Connectivity
 In Ollama Connectivity, set:
 - Host: http://127.0.0.1:11434
 - Model: llama3.2:latest
 
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_007.png" width=50% height=50%>
 
-## Ollama Generate
-Add Ollama Generate node. Give the Generate node a system instruction and request, for example:
+## 5.3 Ollama Generate
+Add an Ollama Generate node. Provide a system instruction and user request, for example:
 
 **System prompt**: 
 - Write a concise, detailed, photographic image-generation prompt.
@@ -415,19 +409,19 @@ Return only the prompt; do not explain it.
 
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_008.png" width=50% height=50%>
 
-## CLIP Text Encode (positive)
-Add CLIP Text Encode (Prompt) node and rename it to CLIP Text Encode (positive)
+## 5.4 CLIP Text Encode (positive)
+Add a CLIP Text Encode (Prompt) node and rename it `CLIP Text Encode (positive)`.
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_009.png" width=50% height=50%>
 
-## Connect the nodes 
-See the diagram. Connect the Generate node’s text result to your image workflow’s positive CLIP Text Encode input.
+## 5.5 Connect the nodes
+Use the diagram to connect the Generate node's text result to the positive CLIP Text Encode input in the image workflow.
 Start with llama3.2:latest or qwen2.5-coder:1.5b; they will be much less demanding alongside ComfyUI than deepseek-r1:14b or qwen3-coder:30b.
 
 <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_010.png" width=70% height=70%>
 
-# Adding Image Generation nodes to the workflow
+# 6. Add image-generation nodes to the workflow
 
-## Target workflow 
+## 6.1 Target workflow
 ```
 Ollama Connectivity → Ollama Generate → CLIP Text Encode (positive)
                         ↓
@@ -441,7 +435,7 @@ A standard ComfyUI image workflow also needs:
 - VAE Decode
 - Save Image
 
-## Connections
+## 6.2 Connections
 - Checkpoint Loader MODEL → KSampler model
 - Checkpoint Loader CLIP → positive CLIP Text Encode clip
 - Checkpoint Loader CLIP → negative CLIP Text Encode clip
@@ -453,10 +447,9 @@ A standard ComfyUI image workflow also needs:
 - Checkpoint Loader VAE → VAE Decode vae
 - VAE Decode IMAGE → Save Image images
 
-The steps will be detailed in next section. 
-The Save Image node is the output node that removes the error. Use a known working image workflow/template first, then replace only its positive prompt text with the Ollama-generated result.
+The steps are detailed in the next section. The Save Image node is the required output node. Start with a known-working image workflow or template, then replace only its positive-prompt text with the Ollama-generated result.
 
-## Steps to build the workflow
+## 6.3 Steps to build the workflow
 
 1. Keep your existing nodes:
     * Ollama Connectivity
@@ -499,8 +492,8 @@ The Save Image node is the output node that removes the error. Use a known worki
     * VAE Decode
     * Save Image
 
-## Wire these nodes to generate image
-The Ollama node generates the image prompt, ComfyUI generates the image, and Save Image writes it to ComfyUI’s output folder.
+## 6.4 Wire these nodes to generate an image
+The Ollama node generates the image prompt, ComfyUI generates the image, and Save Image writes it to ComfyUI's output folder.
 Wire the normal image-generation nodes exactly like this:
 * Load Checkpoint MODEL → KSampler model
 * Load Checkpoint CLIP → positive CLIP Text Encode clip
@@ -531,15 +524,14 @@ At the end, the workflow will look similar to the image below.
 
 Click Run to Queue the Prompt. Check the generated image.
 
-  * Image is generated at ComfyUI/output folder
-`/Users/rajiv/Development/git/ComfyUI/output`. We will change this location too later in the next section.
+  * Image is generated at ComfyUI/output folder `/Users/rajiv/Development/git/ComfyUI/output`. We will change this location too later in the next section.
 
-  * Workflows are saved at 
-`/Users/rajiv/Development/git/ComfyUI/user/default/workflows/`. We will change this location too later in the next section.
-    <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_012.png" width=40% height=40%>
+  * Workflows are saved at `/Users/rajiv/Development/git/ComfyUI/user/default/workflows/`. We will change this location too later in the next section.
+
+  <img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/comfyui_012.png" width=40% height=40%>
 
 
-# Organizing your ComfyUI structure
+# 7. Organize your ComfyUI structure
 
 This layout keeps the upstream ComfyUI clone clean while placing workflows and generated images in separate, manageable locations.
 
@@ -588,19 +580,19 @@ This keeps generated images separate in `ComfyUI-Renders`:
 --output-directory /Users/rajiv/Downloads/ComfyUI-Renders
 ```
 
-# 5. ComfyUI scripts
+# 8. ComfyUI scripts
 
 The maintained [ComfyUI scripts](Scripts#comfyui) include the iTerm2 panel layout and the reason for the script design.
 
-## 5.1 Start ComfyUI ##
+## 8.1 Start ComfyUI
 
 Use [`comfyui_start.sh`](Scripts#comfyui) to create or verify the ComfyUI-Manager link, prepare the render directory, and start ComfyUI.
 
-## 5.2 Stop ComfyUI ##
+## 8.2 Stop ComfyUI
 
 Use [`comfyui_stop.sh`](Scripts#comfyui) to stop ComfyUI and optionally remove the ComfyUI-Manager symlink.
 
-## 5.3 Update ComfyUI ##
+## 8.3 Update ComfyUI
 
 Use [`comfyui_update.sh`](Scripts#comfyui) to update ComfyUI and ComfyUI-Manager and refresh their Python requirements.
 

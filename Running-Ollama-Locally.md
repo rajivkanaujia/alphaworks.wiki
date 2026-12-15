@@ -18,7 +18,7 @@ Ollama runs models directly on the Mac. Open WebUI provides a browser interface 
 | Component | Purpose | Local address |
 | --- | --- | --- |
 | Ollama | Run downloaded models on the Mac | `http://localhost:11434` |
-| Open WebUI | Chat with the models in a browser | `http://localhost:3000` |
+| Open WebUI | Chat with the models in a browser | `http://localhost:11435` |
 | SearXNG, added in section 2 | Retrieve Internet search results | `http://localhost:8080` |
 
 ### 1.2 Prerequisites
@@ -104,7 +104,7 @@ This setup keeps Ollama on the Mac and runs only the interface in Docker:
 
 ```bash
 docker run -d \
-  -p 3000:8080 \
+  -p 11435:8080 \
   --add-host=host.docker.internal:host-gateway \
   -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
   -v open-webui:/app/backend/data \
@@ -113,7 +113,7 @@ docker run -d \
   ghcr.io/open-webui/open-webui:main
 ```
 
-The `open-webui` named volume stores chats and settings. The `main` image tag follows the project's published image and can change over time. The port mapping makes the interface available on the Mac's network interfaces; use `127.0.0.1:3000:8080` instead if only local browser access is intended.
+The `open-webui` named volume stores chats and settings. The `main` image tag follows the project's published image and can change over time. The port mapping makes the interface available on the Mac's network interfaces; use `127.0.0.1:11435:8080` instead if only local browser access is intended.
 
 ```bash
 docker ps --filter name=open-webui
@@ -122,7 +122,7 @@ docker logs --tail 50 open-webui
 
 <a href="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_02.png"><img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_02.png" alt="Docker Desktop showing Open WebUI" width="900"></a>
 
-Open [Open WebUI](http://localhost:3000), complete the initial account setup, and choose an installed model such as `llama3.2` or `mistral`.
+Open [Open WebUI](http://localhost:11435), complete the initial account setup, and choose an installed model such as `llama3.2` or `mistral`.
 
 <a href="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_03.png"><img src="https://raw.githubusercontent.com/rajivkanaujia/alphaworks/master/images/ollama_p1_03.png" alt="Open WebUI with a local model selected" width="600"></a>
 
@@ -194,7 +194,7 @@ Save the configuration, then choose a chat model in Continue. Role configuration
 
 ### 1.9 Checkpoint
 
-Before section 2, confirm that `ollama list` shows your models, Docker Desktop is running, and a model responds in Open WebUI at `http://localhost:3000`.
+Before section 2, confirm that `ollama list` shows your models, Docker Desktop is running, and a model responds in Open WebUI at `http://localhost:11435`.
 
 ### 1.10 Scripts
 
@@ -511,7 +511,7 @@ services:
     container_name: open-webui
     restart: unless-stopped
     ports:
-      - "3000:8080"
+      - "11435:8080"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
@@ -524,7 +524,7 @@ volumes:
     external: true
 ```
 
-Use the same host-port choice as section 1; for local-only browser access, change the mapping to `127.0.0.1:3000:8080`.
+Use the same host-port choice as section 1; for local-only browser access, change the mapping to `127.0.0.1:11435:8080`.
 
 `external: true` reuses the existing `open-webui` volume instead of creating a new project-prefixed volume. Verify it exists and is the volume mounted by your current container before removing that container:
 
@@ -585,7 +585,7 @@ docker exec open-webui curl -fsS \
   "http://host.docker.internal:8080/search?q=Apple&format=json"
 ```
 
-Open [Open WebUI](http://localhost:3000). Confirm that your existing chats and settings remain, a local model answers, and Internet search still works.
+Open [Open WebUI](http://localhost:11435). Confirm that your existing chats and settings remain, a local model answers, and Internet search still works.
 
 Check which directories Compose is using:
 
@@ -821,7 +821,7 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 docker compose --project-directory "$COMPOSE_DIR" -f "$COMPOSE_DIR/compose.yaml" up -d
-echo "Open WebUI is available at http://localhost:3000"
+echo "Open WebUI is available at http://localhost:11435"
 ```
 
 #### 3.12.2 `webui_stop.sh`
@@ -949,7 +949,7 @@ Also check the administrator user/group permissions for **Chat → Multiple Mode
 
 ### 4.4 Select models for comparison
 
-Open [Open WebUI](http://localhost:3000) and start a new chat:
+Open [Open WebUI](http://localhost:11435) and start a new chat:
 
 1. Open the model selector at the top of the chat.
 2. Enable the comparison/multiple-model toggle shown in the screenshot.
